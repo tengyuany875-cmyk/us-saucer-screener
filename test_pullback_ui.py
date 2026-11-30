@@ -47,7 +47,8 @@ class LocalUITests(unittest.TestCase):
         review = self.record(earnings="unknown")
         records = [formed, confirmed, review]
         original = deepcopy(records)
-        caps = {"entries": {"TEST": {"market_cap_usd": "12500000000"}}, "fetched_at_utc": "2026-11-25T11:00:00+00:00"}
+        caps = {"entries": {"TEST": {"market_cap_usd": "12500000000", "rank": 850}},
+                "fetched_at_utc": "2026-11-25T11:00:00+00:00", "ranked_count": 5000}
         page = render_daily(self.summary(), records, self.config, "", caps)
         self.assertIn('/ 75</span>', page)
         self.assertIn('/ 100</span>', page)
@@ -59,6 +60,10 @@ class LocalUITests(unittest.TestCase):
         self.assertIn('SPYは50日線以下', page)
         self.assertIn('2026-11-25 19:00 JST', page)
         self.assertIn('時価総額：125億ドル', page)
+        self.assertIn('米国株内：参考850位', page)
+        self.assertIn('比較対象: 5000銘柄', page)
+        self.assertIn('2026-11-25 20:00 JST', page)
+        self.assertIn('米国企業以外の米国上場株も含みます', page)
         self.assertIn('https://www.tradingview.com/chart/?symbol=NYSE%3ATEST&amp;interval=D', page)
         self.assertIn('想定リスクリワード', page)
         self.assertIn('スコア内訳', page)
@@ -71,6 +76,7 @@ class LocalUITests(unittest.TestCase):
         self.assertNotIn('今回は候補がありません。', page)
         self.assertNotIn('id="section-review"', page)
         self.assertIn('時価総額：不明', page)
+        self.assertIn('米国株内：不明', page)
         self.assertNotIn('recent.html', page)
 
     def test_compact_cards_keep_reasons_metrics_and_scores_inside_details(self):
@@ -78,6 +84,7 @@ class LocalUITests(unittest.TestCase):
         page = render_daily(self.summary(), [row], self.config, "", None)
         before_details = page.split('<article class="candidate"', 1)[1].split('<details class="candidate-details">', 1)[0]
         self.assertIn('時価総額：', before_details)
+        self.assertIn('米国株内：', before_details)
         self.assertIn('チャートを見る', before_details)
         self.assertNotIn('高値からの調整幅', before_details)
         self.assertNotIn('想定リスクリワード', before_details)
@@ -86,6 +93,21 @@ class LocalUITests(unittest.TestCase):
         for text in ['高値からの調整幅', '想定リスクリワード', '検出理由', 'スコア内訳', 'Yahoo Finance']:
             self.assertIn(text, details)
         self.assertNotIn('<details class="candidate-details" open', page)
+
+    def test_market_rank_is_optional_and_shared_with_historical_cards(self):
+        row = self.record()
+        trial = {"limitations": "決算未再現", "dates": ["2026-11-24"]}
+        caps = {"entries": {"TEST": {"market_cap_usd": "12500000000", "rank": 1234}}}
+        recent = render_recent(trial, [row], [], self.config, "", caps)
+        self.assertIn('時価総額：125億ドル', recent)
+        self.assertIn('米国株内：参考1,234位', recent)
+        for rank in [None, 0, -1, 1.5, '<script>alert(1)</script>']:
+            with self.subTest(rank=rank):
+                caps['entries']['TEST']['rank'] = rank
+                page = render_daily(self.summary(), [row], self.config, "", caps)
+                self.assertIn('時価総額：125億ドル', page)
+                self.assertIn('米国株内：不明', page)
+                self.assertNotIn('<script>alert', page)
 
     def test_one_empty_state_and_unknown_earnings_stay_separate_and_collapsed(self):
         page = render_daily(self.summary(), [self.record(earnings='unknown')], self.config, "", None)

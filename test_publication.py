@@ -117,6 +117,23 @@ class PublicationTests(unittest.TestCase):
             write_json(root/'data/pullback/latest.json',saved)
             self.assertFalse(needs_update(root,datetime(2026,11,27,12,tzinfo=timezone.utc)))
 
+    def test_public_caps_keep_full_reference_rank_and_count_after_filtering(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root=Path(temp);self.fixture(root)
+            recent=root/'output/pullback/recent/test'
+            write_json(root/'output/pullback/latest_recent.json',{'run':str(recent)})
+            write_json(recent/'trial_status.json',{'config_hash':config_hash(self.config),'dates':['2026-11-23']})
+            write_csv(recent/'all_candidates.csv',pd.DataFrame([{'Ticker':'TEST'}]))
+            write_csv(recent/'transitions.csv',pd.DataFrame(columns=['Ticker']))
+            caps={'fetched_at_utc':self.now.isoformat(),'ranked_count':5000,
+                  'entries':{'TEST':{'market_cap_usd':'12500000000','rank':850},
+                             'OTHER':{'market_cap_usd':'999999999999','rank':1}}}
+            with patch('market_caps.fetch_snapshot',return_value=caps):
+                snapshot=extract(root,self.now,refresh_caps=True)
+            self.assertEqual(snapshot['caps']['ranked_count'],5000)
+            self.assertEqual(snapshot['caps']['fetched_at_utc'],caps['fetched_at_utc'])
+            self.assertEqual(snapshot['caps']['entries'],{'TEST':caps['entries']['TEST']})
+
 
 if __name__ == '__main__':
     unittest.main()

@@ -122,7 +122,8 @@ def extract(root, now=None, refresh_caps=False):
             caps = saved
     if caps:
         wanted = {r['Ticker'] for r in records+(recent or {}).get('records',[])}
-        caps = {'fetched_at_utc':caps['fetched_at_utc'],'entries':{k:v for k,v in caps['entries'].items() if k in wanted}}
+        caps = {**projected(caps,['fetched_at_utc','ranked_count']),
+                'entries':{k:v for k,v in caps['entries'].items() if k in wanted}}
     history = root/'history/pullback/signals.csv'
     counts = pd.read_csv(history).Stage.value_counts().to_dict() if history.exists() else {}
     public_summary = {**projected(summary,SUMMARY_FIELDS),'update_policy':UPDATE_POLICY}

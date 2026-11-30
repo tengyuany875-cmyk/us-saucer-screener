@@ -14,7 +14,7 @@ from zoneinfo import ZoneInfo
 
 import pandas as pd
 
-from market_caps import fetch_snapshot, format_market_cap
+from market_caps import fetch_snapshot, format_market_cap, format_market_rank
 from pullback_data import utc_now, write_json
 from pullback_settings import config_hash
 from site_navigation import NAV_CSS, add_navigation, nav
@@ -85,7 +85,13 @@ def card(row: dict, config: dict, caps: dict | None, unique: str, historical=Fal
     maximum = sum(weights.values()) - (weights["rebound"] if stage == "forming" else 0)
     entry = (caps or {}).get("entries", {}).get(ticker, {})
     cap = format_market_cap(entry.get("market_cap_usd"))
-    cap_title = "Nasdaq取得: " + time_label((caps or {}).get("fetched_at_utc", "")) + "。株価基準日と異なる場合があります。"
+    rank = format_market_rank(entry.get("rank"))
+    cap_title = (
+        "Nasdaq掲載の米国上場普通株（ETF・優先株等を除外）の銘柄単位の参考順位。"
+        f'比較対象: {(caps or {}).get("ranked_count", "不明")}銘柄。'
+        "Nasdaq取得: " + time_label((caps or {}).get("fetched_at_utc", ""))
+        + "。米国企業以外の米国上場株も含みます。株価基準日と異なる場合があります。"
+    )
     chart_symbol = quote(f'{row["Exchange"]}:{ticker}', safe="")
     link = f"https://www.tradingview.com/chart/?symbol={chart_symbol}&interval=D"
     stage_label = "反発確認済み" if stage == "confirmed" else "押し目形成中"
@@ -104,7 +110,7 @@ def card(row: dict, config: dict, caps: dict | None, unique: str, historical=Fal
 <div class="candidate-heading"><div><h2 id="ticker-{unique}">{esc(ticker)}</h2><span class="exchange">{esc(row['Exchange'])}</span></div>
 <div class="score"><span class="score-label">点数</span><strong>{number(row['Score'])}</strong><span class="score-unit"> / {maximum}</span></div></div>
 <div class="candidate-overview"><span class="stage {esc(stage)}">{stage_label}</span><div class="price"><span>株価</span><strong>${number(row['Price'])}</strong></div></div>
-{badge}<p class="market-cap-line" title="{esc(cap_title)}">時価総額：{esc(cap)}</p>
+{badge}<p class="market-cap-line" title="{esc(cap_title)}"><span>時価総額：{esc(cap)}</span><span aria-hidden="true">｜</span><span>米国株内：{esc(rank)}</span></p>
 <div class="candidate-actions"><a class="chart-link" href="{esc(link)}" target="_blank" rel="noopener noreferrer" aria-label="{esc(ticker)}の日足をTradingViewで開く（新しいタブ）">チャートを見る <span aria-hidden="true">↗</span></a>
 <details class="candidate-details"><summary aria-label="{esc(ticker)}の詳細"><span>詳細</span><span class="chevron" aria-hidden="true"></span></summary>
 <div class="detail-body"><p class="company-name">{esc(row.get('Name', ''))}</p>
