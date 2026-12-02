@@ -93,68 +93,160 @@
     }
   },
   "summary": {
-    "as_of": "2026-11-30",
-    "finished_at_utc": "2026-12-01T11:15:22.288432+00:00",
+    "as_of": "2026-12-01",
+    "finished_at_utc": "2026-12-02T17:52:29.287035+00:00",
     "market_regime": "SPYは50日線以下",
-    "price_success_rate": 0.981662114709325,
-    "price_success_count": 5032,
+    "price_success_rate": 0.9787358564182599,
+    "price_success_count": 5017,
     "target_count": 5126,
-    "analysable_count": 4777,
-    "elapsed_seconds": 575.204,
+    "analysable_count": 4771,
+    "elapsed_seconds": 503.797,
     "scope": "full_universe",
     "quality_passed": true,
     "selected_main": 0,
-    "selected_watch": 2,
+    "selected_watch": 5,
     "review_count": 0,
-    "earnings_excluded_count": 0,
+    "earnings_excluded_count": 1,
     "update_policy": "米国市場終了後、日本時間の火〜土曜7:30頃に自動更新。休場日は更新せず、取得品質が未達の日は前回の正常結果を維持します。"
   },
   "records": [
     {
+      "Ticker": "BAX",
+      "Name": "Baxter International Inc. Common Stock",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-01",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 61.86,
+      "Price": 25.81999969482422,
+      "DrawdownPct": 7.8676161984685855,
+      "RewardRisk": 2.8917764424733,
+      "ScoreBreakdown": "{\"liquidity\": 4.72, \"pullback\": 14.82, \"rebound\": 0.0, \"relative_strength\": 9.62, \"reward_risk\": 14.46, \"trend\": 18.24}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 2.10% / SPY比63営業日リターン +4.23% / 3営業日の調整、深さ 2.19 ATR / 7.87% / 調整中RSI安値 50.0、高値までの余地/想定リスク 2.89 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 3,
+      "SetupPeakDate": "2026-11-25",
+      "ReferenceStop": 25.21141905083023,
+      "DepthATR": 2.1853865574201783,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-02-11T08:00:00-05:00",
+      "EarningsFetchedAtUTC": "2026-12-02T17:44:55.426808+00:00",
+      "SetupID": "b8e5e016eb5915610500b7b8"
+    },
+    {
+      "Ticker": "COLD",
+      "Name": "Americold Realty Trust, Inc. Common Stock",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-01",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 64.05,
+      "Price": 15.850000381469727,
+      "DrawdownPct": 7.742319229963234,
+      "RewardRisk": 3.1455894952716847,
+      "ScoreBreakdown": "{\"liquidity\": 4.22, \"pullback\": 14.34, \"rebound\": 0.0, \"relative_strength\": 13.67, \"reward_risk\": 15.0, \"trend\": 16.82}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 2.58% / SPY比63営業日リターン +12.34% / 10営業日の調整、深さ 2.62 ATR / 7.74% / 調整中RSI安値 53.6、高値までの余地/想定リスク 3.15 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 10,
+      "SetupPeakDate": "2026-11-16",
+      "ReferenceStop": 15.509841661957026,
+      "DepthATR": 2.615867906053901,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-02-18T08:00:00-05:00",
+      "EarningsFetchedAtUTC": "2026-12-02T17:45:49.323139+00:00",
+      "SetupID": "40e770831dd9e01216ab8c9d"
+    },
+    {
+      "Ticker": "ED",
+      "Name": "Consolidated Edison, Inc. Common Stock",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-01",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 67.32,
+      "Price": 117.94999694824219,
+      "DrawdownPct": 4.090162183417645,
+      "RewardRisk": 2.8983785894846275,
+      "ScoreBreakdown": "{\"liquidity\": 5.0, \"pullback\": 18.32, \"rebound\": 0.0, \"relative_strength\": 14.23, \"reward_risk\": 14.49, \"trend\": 15.28}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 2.52% / SPY比63営業日リターン +13.45% / 6営業日の調整、深さ 2.18 ATR / 4.09% / 調整中RSI安値 53.1、高値までの余地/想定リスク 2.90 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 6,
+      "SetupPeakDate": "2026-11-20",
+      "ReferenceStop": 116.55266291242944,
+      "DepthATR": 2.18218670259537,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-02-18T16:00:00-05:00",
+      "EarningsFetchedAtUTC": "2026-12-02T17:46:26.688569+00:00",
+      "SetupID": "115a38d2852088086b278f76"
+    },
+    {
       "Ticker": "GME",
       "Name": "GameStop Corporation Common Stock",
       "Exchange": "NYSE",
-      "MarketDate": "2026-11-30",
+      "MarketDate": "2026-12-01",
       "Stage": "forming",
-      "Bucket": "watch",
-      "Selected": true,
-      "Score": 65.73,
-      "Price": 25.56999969482422,
+      "Bucket": "earnings_excluded",
+      "Selected": false,
+      "Score": 67.97,
+      "Price": 25.610000610351562,
       "DrawdownPct": 9.084356447570707,
-      "RewardRisk": 3.9326706462047505,
-      "ScoreBreakdown": "{\"liquidity\": 4.87, \"pullback\": 12.31, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 15.0, \"trend\": 18.55}",
-      "Reasons": "終値>50日線>200日線、50日線上昇率 4.52% / SPY比63営業日リターン +45.24% / 3営業日の調整、深さ 2.50 ATR / 9.08% / 調整中RSI安値 48.7、高値までの余地/想定リスク 3.93 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
-      "PullbackDays": 3,
+      "RewardRisk": 3.599255521166937,
+      "ScoreBreakdown": "{\"liquidity\": 4.88, \"pullback\": 14.47, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 15.0, \"trend\": 18.62}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 4.20% / SPY比63営業日リターン +39.99% / 4営業日の調整、深さ 2.50 ATR / 9.08% / 調整中RSI安値 48.7、高値までの余地/想定リスク 3.60 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 4,
       "SetupPeakDate": "2026-11-24",
       "ReferenceStop": 25.018211795070112,
       "DepthATR": 2.4976772390968316,
-      "EarningsStatus": "outside_holding",
+      "EarningsStatus": "within_holding",
       "EarningsNextDate": "2026-12-08T08:00:00-05:00",
-      "EarningsFetchedAtUTC": "2026-12-01T11:09:31.188621+00:00",
+      "EarningsFetchedAtUTC": "2026-12-02T17:47:15.928351+00:00",
       "SetupID": "8f65904145f34f71a9a570bc"
     },
     {
-      "Ticker": "SHO",
-      "Name": "Sunstone Hotel Investors, Inc. Sunstone Hotel Investors, Inc. Common Shares",
-      "Exchange": "NYSE",
-      "MarketDate": "2026-11-30",
+      "Ticker": "PCTY",
+      "Name": "Paylocity Holding Corporation - Common Stock",
+      "Exchange": "NASDAQ",
+      "MarketDate": "2026-12-01",
       "Stage": "forming",
       "Bucket": "watch",
       "Selected": true,
-      "Score": 66.96,
-      "Price": 12.789999961853027,
-      "DrawdownPct": 4.236009139979835,
-      "RewardRisk": 2.29151434873559,
-      "ScoreBreakdown": "{\"liquidity\": 2.87, \"pullback\": 18.47, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 11.46, \"trend\": 19.16}",
-      "Reasons": "終値>50日線>200日線、50日線上昇率 3.40% / SPY比63営業日リターン +20.50% / 6営業日の調整、深さ 1.94 ATR / 4.24% / 調整中RSI安値 53.9、高値までの余地/想定リスク 2.29 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
-      "PullbackDays": 6,
-      "SetupPeakDate": "2026-11-19",
-      "ReferenceStop": 12.602350992771491,
-      "DepthATR": 1.942798076762276,
+      "Score": 62.76,
+      "Price": 175.6699981689453,
+      "DrawdownPct": 8.100038892779448,
+      "RewardRisk": 1.7038699496657779,
+      "ScoreBreakdown": "{\"liquidity\": 4.52, \"pullback\": 14.72, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 8.52, \"trend\": 20.0}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 3.98% / SPY比63営業日リターン +15.77% / 10営業日の調整、深さ 2.48 ATR / 8.10% / 調整中RSI安値 52.7、高値までの余地/想定リスク 1.70 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 10,
+      "SetupPeakDate": "2026-11-16",
+      "ReferenceStop": 169.65134346773172,
+      "DepthATR": 2.481744875098834,
       "EarningsStatus": "outside_holding",
-      "EarningsNextDate": "2027-02-25T08:00:00-05:00",
-      "EarningsFetchedAtUTC": "2026-12-01T11:13:26.631479+00:00",
-      "SetupID": "e70ce17840227cdcdada525e"
+      "EarningsNextDate": "2027-02-04T16:00:00-05:00",
+      "EarningsFetchedAtUTC": "2026-12-02T17:49:44.043830+00:00",
+      "SetupID": "24b4f3dd85800483a6971052"
+    },
+    {
+      "Ticker": "RSG",
+      "Name": "Republic Services, Inc. Common Stock",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-01",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 61.07,
+      "Price": 247.19000244140625,
+      "DrawdownPct": 5.05471807874388,
+      "RewardRisk": 2.1995305985849787,
+      "ScoreBreakdown": "{\"liquidity\": 5.0, \"pullback\": 13.81, \"rebound\": 0.0, \"relative_strength\": 14.6, \"reward_risk\": 11.0, \"trend\": 16.66}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 2.64% / SPY比63営業日リターン +14.20% / 10営業日の調整、深さ 2.64 ATR / 5.05% / 調整中RSI安値 52.8、高値までの余地/想定リスク 2.20 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 10,
+      "SetupPeakDate": "2026-11-16",
+      "ReferenceStop": 242.8254320600296,
+      "DepthATR": 2.636698321291511,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-02-16T16:00:00-05:00",
+      "EarningsFetchedAtUTC": "2026-12-02T17:50:25.423848+00:00",
+      "SetupID": "2a0656e794cd19889bff8794"
     }
   ],
   "recent": {
@@ -1586,189 +1678,201 @@
     ]
   },
   "caps": {
-    "fetched_at_utc": "2026-12-01T11:15:26.557740+00:00",
-    "ranked_count": 5278,
+    "fetched_at_utc": "2026-12-02T17:52:31.567661+00:00",
+    "ranked_count": 5266,
     "entries": {
       "AAPL": {
-        "market_cap_usd": "5210368534280.00",
+        "market_cap_usd": "5103556996580.00",
         "rank": 1
       },
       "ABBV": {
-        "market_cap_usd": "516126285189.00",
-        "rank": 25
+        "market_cap_usd": "503399447786.00",
+        "rank": 26
       },
       "TMO": {
-        "market_cap_usd": "253032696575.00",
-        "rank": 55
+        "market_cap_usd": "250839242636.00",
+        "rank": 56
       },
       "GILD": {
-        "market_cap_usd": "219539934678.00",
-        "rank": 65
+        "market_cap_usd": "216265440737.00",
+        "rank": 68
       },
       "WELL": {
-        "market_cap_usd": "183255743777.00",
-        "rank": 83
+        "market_cap_usd": "177526250747.00",
+        "rank": 92
       },
       "ADP": {
-        "market_cap_usd": "126098005364.00",
-        "rank": 127
+        "market_cap_usd": "123330741745.00",
+        "rank": 134
       },
       "CME": {
-        "market_cap_usd": "112068312260.00",
-        "rank": 140
+        "market_cap_usd": "114119259016.00",
+        "rank": 143
       },
       "ICE": {
-        "market_cap_usd": "99800935215.00",
-        "rank": 162
+        "market_cap_usd": "99907118313.00",
+        "rank": 166
       },
       "HLT": {
-        "market_cap_usd": "82313261089.00",
-        "rank": 211
+        "market_cap_usd": "82938498326.00",
+        "rank": 208
       },
       "CL": {
-        "market_cap_usd": "79404610044.00",
-        "rank": 216
+        "market_cap_usd": "77218578633.00",
+        "rank": 224
+      },
+      "RSG": {
+        "market_cap_usd": "75319107808.00",
+        "rank": 227
       },
       "COR": {
-        "market_cap_usd": "67468689171.00",
-        "rank": 252
+        "market_cap_usd": "65542045828.00",
+        "rank": 259
       },
       "NDAQ": {
-        "market_cap_usd": "60568634644.00",
-        "rank": 276
+        "market_cap_usd": "61761804559.00",
+        "rank": 274
       },
       "DEO": {
-        "market_cap_usd": "56572334012.00",
-        "rank": 290
+        "market_cap_usd": "55717876345.00",
+        "rank": 295
       },
       "WAB": {
-        "market_cap_usd": "49706422188.00",
-        "rank": 314
+        "market_cap_usd": "50221575507.00",
+        "rank": 315
       },
       "ONC": {
-        "market_cap_usd": "47893852664.00",
+        "market_cap_usd": "48660309654.00",
         "rank": 325
       },
       "WAT": {
-        "market_cap_usd": "45435482886.00",
-        "rank": 339
+        "market_cap_usd": "46176556566.00",
+        "rank": 335
+      },
+      "ED": {
+        "market_cap_usd": "43790072342.00",
+        "rank": 354
       },
       "KR": {
-        "market_cap_usd": "40980949893.00",
-        "rank": 372
+        "market_cap_usd": "39167842584.00",
+        "rank": 384
       },
       "BIIB": {
-        "market_cap_usd": "39054102917.00",
-        "rank": 386
+        "market_cap_usd": "37781370797.00",
+        "rank": 397
       },
       "MTD": {
-        "market_cap_usd": "33481319832.00",
-        "rank": 423
+        "market_cap_usd": "33561080357.00",
+        "rank": 425
       },
       "DG": {
-        "market_cap_usd": "30661321474.00",
-        "rank": 453
+        "market_cap_usd": "29657515080.00",
+        "rank": 464
       },
       "CHD": {
-        "market_cap_usd": "26612613863.00",
-        "rank": 501
+        "market_cap_usd": "26175954567.00",
+        "rank": 518
       },
       "VRSK": {
-        "market_cap_usd": "26139640328.00",
-        "rank": 507
-      },
-      "CDW": {
-        "market_cap_usd": "22353349749.00",
-        "rank": 557
+        "market_cap_usd": "25862541667.00",
+        "rank": 521
       },
       "BBY": {
-        "market_cap_usd": "21855723409.00",
-        "rank": 563
+        "market_cap_usd": "21728838151.00",
+        "rank": 570
+      },
+      "CDW": {
+        "market_cap_usd": "21573291481.00",
+        "rank": 573
       },
       "EVRG": {
-        "market_cap_usd": "20551287019.00",
-        "rank": 591
+        "market_cap_usd": "20487972922.00",
+        "rank": 589
       },
       "RGA": {
-        "market_cap_usd": "18167789364.00",
-        "rank": 620
+        "market_cap_usd": "17756999182.00",
+        "rank": 633
       },
       "GIB": {
-        "market_cap_usd": "17281357860.00",
-        "rank": 645
+        "market_cap_usd": "17042587977.00",
+        "rank": 654
       },
       "SJM": {
-        "market_cap_usd": "13587099631.00",
-        "rank": 755
+        "market_cap_usd": "13808488928.00",
+        "rank": 747
+      },
+      "BAX": {
+        "market_cap_usd": "13342409769.00",
+        "rank": 766
       },
       "GME": {
-        "market_cap_usd": "13273421047.00",
-        "rank": 767
+        "market_cap_usd": "12920270354.00",
+        "rank": 782
       },
       "BAH": {
-        "market_cap_usd": "10555634782.00",
-        "rank": 877
+        "market_cap_usd": "10326731691.00",
+        "rank": 890
       },
       "PCTY": {
-        "market_cap_usd": "9406918190.00",
-        "rank": 941
-      },
-      "CBC": {
-        "market_cap_usd": "9015135949.00",
+        "market_cap_usd": "9128394843.00",
         "rank": 961
       },
+      "CBC": {
+        "market_cap_usd": "8694363720.00",
+        "rank": 985
+      },
       "THG": {
-        "market_cap_usd": "8491257791.00",
-        "rank": 996
+        "market_cap_usd": "8373357073.00",
+        "rank": 1004
       },
       "EXLS": {
-        "market_cap_usd": "6900092331.00",
-        "rank": 1113
+        "market_cap_usd": "6664861910.00",
+        "rank": 1136
       },
       "CON": {
-        "market_cap_usd": "5480664701.00",
-        "rank": 1275
+        "market_cap_usd": "5332946361.00",
+        "rank": 1288
       },
       "MTN": {
-        "market_cap_usd": "5111181548.00",
-        "rank": 1324
+        "market_cap_usd": "4823298087.00",
+        "rank": 1375
       },
       "BMI": {
-        "market_cap_usd": "4868388847.00",
-        "rank": 1360
+        "market_cap_usd": "4687295293.00",
+        "rank": 1392
+      },
+      "COLD": {
+        "market_cap_usd": "4524255285.00",
+        "rank": 1413
       },
       "CNK": {
-        "market_cap_usd": "4534433623.00",
-        "rank": 1414
-      },
-      "SPNT": {
-        "market_cap_usd": "3104140139.00",
-        "rank": 1691
+        "market_cap_usd": "4326080663.00",
+        "rank": 1452
       },
       "DRH": {
-        "market_cap_usd": "2957289142.00",
-        "rank": 1720
+        "market_cap_usd": "3012546447.00",
+        "rank": 1712
       },
-      "SHO": {
-        "market_cap_usd": "2283998362.00",
-        "rank": 1888
+      "SPNT": {
+        "market_cap_usd": "2995434842.00",
+        "rank": 1718
       },
       "PRGO": {
-        "market_cap_usd": "2265940560.00",
-        "rank": 1892
+        "market_cap_usd": "2127138688.00",
+        "rank": 1936
       },
       "RLJ": {
-        "market_cap_usd": "1930105520.00",
-        "rank": 1994
+        "market_cap_usd": "1958287803.00",
+        "rank": 1989
       },
       "ESQ": {
-        "market_cap_usd": "1636382934.00",
-        "rank": 2115
+        "market_cap_usd": "1644654866.00",
+        "rank": 2123
       }
     }
   },
   "history_counts": {
-    "forming": 10
+    "forming": 14
   },
   "market_caps_error": ""
 }
