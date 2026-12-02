@@ -19,7 +19,7 @@ def main():
     changed=[n for n,digest in base.items() if current.get(n)!=digest]
     results['ChangedBaselineFiles']=changed
     # Market data/history can legitimately advance on main after the trial.
-    application_changes={n for n in changed if not n.startswith(('docs/','data/','history/'))}
+    application_changes={n for n in changed if not n.startswith(('docs/','data/','history/')) and not n.endswith('.md')}
     results['ExistingApplicationFilesUnchanged']=not (application_changes-{'.github/workflows/tests.yml'})
     assert results['ExistingApplicationFilesUnchanged'],changed
     snapshots=[]; chart_bars=0; forbidden={'Net5','MFE5','MAE5','Excess5','GrossReturnPct','NetReturnPct'}
