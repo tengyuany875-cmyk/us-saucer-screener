@@ -3,7 +3,7 @@ name: Screener Tests
 on:
   push:
     branches: [main]
-    paths: ['*.py', 'pullback_config.json', 'requirements*.txt', '.github/workflows/**']
+    paths: ['*.py', 'pullback_config.json', 'pullback_v2_config.json', 'pullback_v2/**', 'tests/**', 'requirements*.txt', '.github/workflows/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -22,5 +22,10 @@ jobs:
           cache: pip
           cache-dependency-path: requirements-pullback.lock.txt
       - run: pip install -r requirements-pullback.lock.txt
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: node --test tests/v2_reviews.test.cjs
+      - run: node --check pullback_v2/ui.js
       - run: python -m unittest discover -v
       - run: python synthetic_test.py

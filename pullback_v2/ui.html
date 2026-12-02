@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>日足押し目 Ver.2 · β版</title><link rel="stylesheet" href="ui.css"></head>
+<body><header class="site-header"><a class="brand" href="./">US STOCKS <span>チャート候補</span></a><span class="local">Ver.2 β版</span></header>
+<main><div class="heading"><div class="date-control"><label for="snapshot">データ基準日（米国）</label><select id="snapshot" aria-label="データ基準日"></select></div></div>
+<section class="context" aria-label="市場環境と候補数"><div><span class="context-label">SPY 市場環境</span><strong id="market">読み込み中</strong><span id="spy-price"></span></div><div><span class="context-label">候補数</span><strong id="count">—</strong><span id="pool-count"></span></div></section>
+<p class="data-note" id="data-note"></p><p class="notice" id="notice">読み込み中です。</p><p class="notice" id="review-error"></p>
+<div class="review-toolbar"><div class="filters" role="group" aria-label="候補の絞り込み"><button class="active" data-filter="all">すべて <span id="all-count"></span></button><button data-filter="shallow">浅い押し目</button><button data-filter="deep">深い押し目</button><button data-filter="retest">リテスト</button></div><div class="progress"><strong id="reviewed">0</strong><span id="review-total"> / 20 確認済み</span><button id="unrated">未評価へ</button></div></div>
+<div class="legend"><span><i class="ema"></i>EMA20</span><span><i class="sma"></i>SMA50</span><span><i class="support"></i>支持の目安</span><span>直近60営業日・日足</span></div>
+<section id="cards" aria-label="チャート確認候補" aria-live="polite"></section><p id="empty" hidden>該当する候補はありません。</p>
+<footer><a href="report.html">検証結果</a> · <a href="#" id="export-reviews">評価履歴を書き出す</a> · <label for="import-reviews" id="import-label" hidden>読み込む<input type="file" id="import-reviews" accept="application/json,.json" hidden></label><p id="storage-note"></p><p id="metadata-note"></p></footer>
+</main><dialog id="chart-dialog"><div class="dialog-heading"><div><strong id="dialog-title"></strong><p>直近90営業日 · スマホでは左右にスワイプ</p></div><button id="close-chart" aria-label="拡大チャートを閉じる">閉じる ×</button></div><div id="large-chart" tabindex="0" aria-label="90営業日の拡大チャート。左右にスクロールできます"></div><div class="legend"><span><i class="ema"></i>EMA20</span><span><i class="sma"></i>SMA50</span><span><i class="support"></i>支持の目安</span></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div><script src="reviews.js" defer></script><script src="ui.js" defer></script></body></html>
