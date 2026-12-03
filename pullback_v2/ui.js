@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 const labels={shallow:'浅い押し目',deep:'深い押し目',retest:'ブレイク後リテスト'};
 const stages={forming:'反発前・形成中',early_rebound:'初動反発あり'};
-let snapshot,indexData,reviewStore,reviews=[],currentFilter='all',busy=new Set(),loadVersion=0;
+let snapshot,indexData,reviewStore,reviews=[],currentFilter='all',currentCap='large',busy=new Set(),loadVersion=0;
 function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function money(v){return v==null?'—':`$${Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;}
 function number(v,d=1){return v==null?'—':Number(v).toFixed(d);}
@@ -34,7 +34,8 @@ function chart(card,large=false){
 
 function reason(c){const base=c.Type==='retest'?`ブレイクから${c.Age}営業日。突破した水準への戻りを検出。`:`高値から${c.Age}営業日、${number(c.DepthATR)} ATRの調整。`;
   const support=c.Type==='shallow'?'EMA20':c.Type==='deep'?'SMA50':'突破水準';return base+`${support}${c.SupportRecovered?'以上を維持。':'付近で推移、回復待ち。'}`;}
-function updateProgress(){const count=snapshot.selected.filter(c=>latest(c.Ticker)?.rating).length;$('#reviewed').textContent=count;$('#review-total').textContent=` / ${snapshot.selected.length} 確認済み`;}
+function capCards(){return snapshot.display_selection?snapshot.selected.filter(c=>c.CapGroup===currentCap):snapshot.selected;}
+function updateProgress(){const cards=capCards(),count=cards.filter(c=>latest(c.Ticker)?.rating).length;$('#reviewed').textContent=count;$('#review-total').textContent=` / ${cards.length} 確認済み`;}
 function history(list,ticker){list.replaceChildren();for(const r of reviews.filter(r=>r.ticker===ticker).slice(-30).reverse()){const date=new Date(r.observed_at).toLocaleString('ja-JP');const basis=r.snapshot.split(':')[2]||'';list.append(element('li','',`${r.rating||'評価解除'} · 基準日 ${basis}\n${date}${r.note?'\n'+r.note:''}`));}}
 async function save(card,rating,note,button){
   const id=snapshot.snapshot_id,ticker=card.Ticker;if(busy.has(ticker))return;busy.add(ticker);if(button)button.disabled=true;
@@ -48,7 +49,7 @@ function paintReview(card){const article=document.getElementById(`card-${card.Ti
 function renderCard(c){
   const article=element('article','card');article.id=`card-${c.Ticker}`;
   const head=element('div','card-header'),identity=element('div','identity'),line=element('div','ticker-line');
-  line.append(element('span','rank',String(c.Rank).padStart(2,'0')),element('strong','ticker',c.Ticker));identity.append(line,element('span','company',c.name));
+  line.append(element('span','rank',String(c.CapRank??c.Rank).padStart(2,'0')),element('strong','ticker',c.Ticker));identity.append(line,element('span','company',c.name));
   const price=element('div');price.append(element('div','price',money(c.Price)),element('div','sector',c.sector));head.append(identity,price);article.append(head);
   const tags=element('div','tags');for(const type of c.Types||[c.Type])tags.append(element('span','tag',labels[type]));tags.append(element('span','tag stage',stages[c.Stage]));
   const es=c.earnings?.status;if(es==='unknown'||es==='within_holding')tags.append(element('span','tag earnings',es==='unknown'?'決算日不明':'5営業日以内に決算'));article.append(tags);
@@ -65,7 +66,16 @@ function renderCard(c){
 }
 
 function render(){
-  const filtered=snapshot.selected.filter(c=>currentFilter==='all'||(c.Types||[c.Type]).includes(currentFilter));
+  const cards=capCards(),filtered=cards.filter(c=>currentFilter==='all'||(c.Types||[c.Type]).includes(currentFilter));
+  $('#all-count').textContent=cards.length;
+  $('#cap-toolbar').hidden=!snapshot.display_selection;
+  if(snapshot.display_selection){
+    const policy=snapshot.display_selection.rules;
+    for(const group of ['large','mid','small'])$(`#${group}-count`).textContent=snapshot.selected.filter(c=>c.CapGroup===group).length;
+    const unit=value=>`${Number(value/1e8).toLocaleString('ja-JP')}億ドル`;
+    $('#cap-range').textContent={large:`${unit(policy.large_min_usd)}以上`,mid:`${unit(policy.mid_min_usd)}〜${unit(policy.large_min_usd)}未満`,small:`${unit(policy.mid_min_usd)}未満`}[currentCap]+' · 時価総額順';
+    document.querySelectorAll('[data-cap]').forEach(b=>{const active=b.dataset.cap===currentCap;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));});
+  }
   $('#cards').replaceChildren(...filtered.map(renderCard));$('#empty').hidden=filtered.length!==0;
   for(const c of filtered)paintReview(c);updateProgress();
 }
@@ -78,13 +88,15 @@ async function load(file){
     const stale=file===indexData.default&&indexData.update_status?.expected_market_date>data.market_date;
     $('#notice').textContent=!data.healthy?'データ不足のため参考表示です。':stale?`最新データの更新待ちです。${data.market_date} 時点の候補を表示しています。`:'';
     $('#data-note').textContent=`更新：${new Date(data.generated_at_utc).toLocaleString('ja-JP')}`;
-    $('#metadata-note').textContent=`時価総額・セクター：${data.metadata_date?new Date(data.metadata_date).toLocaleDateString('ja-JP'):'不明'} 時点`;
+    const unknown=data.display_selection?.unknown_count||0;
+    $('#metadata-note').textContent=`時価総額・セクター：${data.metadata_date?new Date(data.metadata_date).toLocaleDateString('ja-JP'):'不明'} 時点`+(unknown?` · 時価総額不明 ${unknown}件は区分対象外`:'');
     render();
   }catch(error){$('#notice').textContent='データを読み込めませんでした。時間をおいて再読み込みしてください。';console.error(error);}
 }
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render();});
+document.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{currentCap=b.dataset.cap;render();});
 $('#snapshot').onchange=e=>load(e.target.value);$('#close-chart').onclick=()=>$('#chart-dialog').close();
-$('#unrated').onclick=()=>{const card=snapshot.selected.find(c=>!latest(c.Ticker)?.rating);if(!card){toast('すべての候補を確認しました');return;}if(!document.getElementById(`card-${card.Ticker}`)){currentFilter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));render();}const target=document.getElementById(`card-${card.Ticker}`);target.scrollIntoView({behavior:'smooth',block:'center'});target.querySelector('.rating').focus({preventScroll:true});};
+$('#unrated').onclick=()=>{const cards=capCards(),card=cards.find(c=>!latest(c.Ticker)?.rating);if(!card){toast(cards.length?'この区分の候補をすべて確認しました':'この区分に候補はありません');return;}if(!document.getElementById(`card-${card.Ticker}`)){currentFilter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));render();}const target=document.getElementById(`card-${card.Ticker}`);target.scrollIntoView({behavior:'smooth',block:'center'});target.querySelector('.rating').focus({preventScroll:true});};
 $('#export-reviews').onclick=async e=>{e.preventDefault();try{if(!reviewStore)throw new Error();const value=await reviewStore.export(),url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=element('a');a.href=url;a.download='daily-v2-subjective-reviews.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){toast('評価履歴を書き出せませんでした。');}};
 $('#import-reviews').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>10000000)throw new Error('ファイルが大きすぎます。');await reviewStore.import(JSON.parse(await file.text()));reviews=await reviewStore.list();render();toast('評価履歴を読み込みました。');}catch(error){toast(error.message||'読み込めませんでした。');}finally{e.target.value='';}};
 window.addEventListener('storage',async e=>{if(reviewStore?.mode==='browser'&&e.key?.startsWith(V2Reviews.prefix)){try{reviews=await reviewStore.list();if(snapshot)render();}catch(error){$('#review-error').textContent='評価履歴を読み込めません。書き出した履歴から復元してください。';}}});

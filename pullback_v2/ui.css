@@ -5,3 +5,4 @@
 #large-chart{overflow-x:auto;overscroll-behavior-x:contain}#large-chart svg{min-width:850px}@media(max-width:760px){.rating-label{display:none}.review-row{gap:4px;padding:12px 14px 14px}.rating{width:44px;min-width:44px;min-height:44px;font-size:22px}.chart-link{font-size:9px}}
 #notice:empty,#review-error:empty{display:none}#import-label{cursor:pointer;text-decoration:underline}
 .heading{justify-content:flex-end}.context{grid-template-columns:1.3fr 1fr}
+#cap-toolbar[hidden]{display:none}.cap-filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:18px}.cap-filters button{min-height:46px;font-size:14px;font-weight:650}.cap-filters span{margin-left:6px;font-size:12px;font-weight:500}#cap-range{font-size:11px;color:var(--muted);margin:7px 0 16px}

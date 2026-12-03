@@ -14,6 +14,7 @@ from pullback_backtest_engine import Series
 from pullback_v2.core import ROOT, load_config, config_hash, Detector, Features, select
 from pullback_v2.artifacts import write, clean, code_hash, card, reference, build_replay
 from pullback_v2.storage import Reviews, immutable_snapshot, forward_eligibility
+from pullback_v2.market_cap_view import select_groups, validate_snapshot
 
 WORK=ROOT/'output/pullback_v2'; UI=WORK/'ui'
 
@@ -62,10 +63,10 @@ def scan(config,as_of=None,offline=False,session=None):
                 changes.extend([r for r in detector.transitions if r['MarketDate']==day])
             except (OSError,ValueError,KeyError) as exc: status.update(Status='invalid_data',PriceSuccess=False,Error=str(exc))
         statuses.append(status)
-    ranked=select(observations,config['common']['maximum_selected']); selected=ranked[:20]
+    ranked=select(observations,config['common']['maximum_selected'])
     present=sum(s['PriceSuccess'] for s in statuses); quality=sum(s['Status']=='ok' for s in statuses)
     healthy=present/len(tickers)>=config['data']['minimum_success_rate']
-    metadata=reference(); cards=[]
+    metadata=reference(); selected,view=select_groups(ranked,metadata); cards=[]
     # Earnings are warning labels only; failed schedules do not remove a chart.
     ec={**config,'rules':{'holding_sessions':config['reference']['earnings_sessions']}}
     for row in selected:
@@ -78,7 +79,9 @@ def scan(config,as_of=None,offline=False,session=None):
     snapshot=dict(schema=1,mode='live_trial',market_date=day,generated_at_utc=stamp,session_close_utc=sessions.calendar.session_close(day).isoformat(),
                   next_entry_open_utc=sessions.calendar.session_open(sessions.following(day,1)[0]).isoformat(),
                   config_hash=config_hash(config),code_hash=code_hash(),snapshot_id=f"live:{config_hash(config)[:12]}:{day}:{stamp}",
-                  candidates=len(ranked),selected=cards,full_universe=True,healthy=healthy,universe_count=len(tickers),
+                  candidates=len(ranked),selected=cards,display_selection=view,
+                  baseline_selected_tickers=[row['Ticker'] for row in ranked if row['Selected']],
+                  full_universe=True,healthy=healthy,universe_count=len(tickers),
                   quality_count=quality,price_present_count=present,quality_rate=quality/len(tickers),price_present_rate=present/len(tickers),
                   market=dict(regime=market,close=float(last.Close),sma50=float(last.SMAFast)),metadata_date=metadata.get('fetched_at_utc',''),
                   acquisition=data.stats,seconds=time.perf_counter()-started)
@@ -94,6 +97,7 @@ def scan(config,as_of=None,offline=False,session=None):
     # Degraded scans remain receipts but never replace the trial's last healthy
     # snapshot or become evidence of a zero-candidate day.
     if healthy:
+        validate_snapshot(snapshot)
         from pullback_v2.publishing import copy_assets
         copy_assets(UI)
         name=f'snapshots/live-{day}.json'; write(UI/name,snapshot)

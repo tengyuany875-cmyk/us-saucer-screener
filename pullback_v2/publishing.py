@@ -8,6 +8,7 @@ from site_navigation import add_navigation
 from pullback_data import Sessions
 from pullback_v2.core import ROOT, config_hash
 from pullback_v2.artifacts import write, code_hash
+from pullback_v2.market_cap_view import validate_snapshot, rules_hash
 
 WORK = ROOT / 'output/pullback_v2'
 ASSETS = {'ui.html': 'index.html', 'ui.css': 'ui.css', 'reviews.js': 'reviews.js', 'ui.js': 'ui.js'}
@@ -35,8 +36,7 @@ def publish_snapshot(snapshot, destination, status, keep=40):
     if abs(snapshot['price_present_rate']-present/n)>1e-9 or abs(snapshot['quality_rate']-quality/n)>1e-9:
         raise ValueError('Inconsistent acquisition rates')
     cards = snapshot['selected']
-    if len(cards)>20 or len({c['Ticker'] for c in cards})!=len(cards):
-        raise ValueError('Duplicate or excessive selected cards')
+    validate_snapshot(snapshot)
     for card in cards:
         if not card['chart'] or card['chart'][-1]['date']!=snapshot['market_date'] or any(b['date']>snapshot['market_date'] for b in card['chart']):
             raise ValueError('Chart date does not match the decision date')
@@ -78,7 +78,8 @@ def update(config, destination, force=False, scanner=None, now=None, refresh_met
         pass
     status = dict(expected_market_date=day, checked_at_utc=now.isoformat(), status='pending')
     if (existing and existing.get('market_date') == day and existing.get('healthy') and
-        existing.get('config_hash') == config_hash(config) and existing.get('code_hash') == code_hash() and not force):
+        existing.get('config_hash') == config_hash(config) and existing.get('code_hash') == code_hash() and
+        existing.get('display_selection',{}).get('rules_hash') == rules_hash() and not force):
         status['status'] = 'current'
         copy_assets(destination)
         write(destination / 'status.json', status)

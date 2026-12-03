@@ -1,0 +1,6 @@
+{
+  "version": "market-cap-groups-v1",
+  "maximum_per_group": 20,
+  "large_min_usd": 10000000000,
+  "mid_min_usd": 2000000000
+}

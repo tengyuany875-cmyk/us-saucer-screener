@@ -14,6 +14,7 @@ from pullback_v2.core import load_config,config_hash
 from pullback_v2.artifacts import code_hash
 from pullback_v2.live_data import IncrementalData, merge_window
 from pullback_v2.publishing import update, publish_snapshot
+from pullback_v2.market_cap_view import select_groups
 
 
 def prices(dates):
@@ -98,8 +99,9 @@ class V2PublishingTests(unittest.TestCase):
         patcher=patch('pullback_v2.publishing.WORK',Path(self.work.name)); patcher.start(); self.addCleanup(patcher.stop)
 
     def snapshot(self,day='2026-12-02',healthy=True):
+        _,view=select_groups([],{'entries':{}})
         return dict(schema=1,mode='live_trial',market_date=day,healthy=healthy,full_universe=True,
-            selected=[],universe_count=100,price_present_count=100,quality_count=95,price_present_rate=1.,quality_rate=.95,seconds=2,
+            candidates=0,selected=[],display_selection=view,universe_count=100,price_present_count=100,quality_count=95,price_present_rate=1.,quality_rate=.95,seconds=2,
             config_hash=config_hash(load_config()),code_hash=code_hash())
 
     def test_failure_keeps_prior_results_and_reports_stale_expected_date(self):
