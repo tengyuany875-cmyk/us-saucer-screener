@@ -1,17 +1,19 @@
 """Prepare an isolated Pages directory. No git or remote side effects here."""
 from datetime import datetime, timezone
+import hashlib
 import json
 from pathlib import Path
 import shutil
 from site_navigation import add_navigation
 
 from pullback_data import Sessions
-from pullback_v2.core import ROOT, config_hash
+from pullback_v2.core import ROOT, config_hash, load_config
 from pullback_v2.artifacts import write, code_hash
 from pullback_v2.market_cap_view import validate_snapshot, rules_hash
+from pullback_v2.freshness import with_calendar
 
 WORK = ROOT / 'output/pullback_v2'
-ASSETS = {'ui.html': 'index.html', 'ui.css': 'ui.css', 'reviews.js': 'reviews.js', 'ui.js': 'ui.js'}
+ASSETS = {'ui.html': 'index.html', 'ui.css': 'ui.css', 'reviews.js': 'reviews.js', 'freshness.js': 'freshness.js', 'ui.js': 'ui.js'}
 
 
 def copy_assets(destination):
@@ -20,6 +22,10 @@ def copy_assets(destination):
     for source, target in ASSETS.items():
         if source=='ui.html':
             html=(ROOT/'pullback_v2'/source).read_text(encoding='utf-8')
+            for asset in ASSETS:
+                if asset.endswith(('.js','.css')):
+                    digest=hashlib.sha256((ROOT/'pullback_v2'/asset).read_bytes()).hexdigest()[:12]
+                    html=html.replace(f'"{asset}"',f'"{asset}?v={digest}"')
             (destination/target).write_text(add_navigation(html,active='daily',prefix='../'),encoding='utf-8')
         else:
             shutil.copyfile(ROOT / 'pullback_v2' / source, destination / target)
@@ -49,7 +55,7 @@ def publish_snapshot(snapshot, destination, status, keep=40):
     index['snapshots'].append(dict(date=snapshot['market_date'], file=filename, mode='live_trial', count=len(snapshot['selected'])))
     index['snapshots'] = sorted(index['snapshots'], key=lambda s: s['date'])[-keep:]
     index['default'] = max(index['snapshots'], key=lambda s: s['date'])['file']
-    write(index_path, index)
+    write(index_path, with_calendar(index, load_config()))
     # Remove only our named obsolete snapshot files, never arbitrary paths.
     retained = {s['file'] for s in index['snapshots']}
     for path in (destination / 'snapshots').glob('live-????-??-??.json'):
@@ -82,6 +88,7 @@ def update(config, destination, force=False, scanner=None, now=None, refresh_met
         existing.get('display_selection',{}).get('rules_hash') == rules_hash() and not force):
         status['status'] = 'current'
         copy_assets(destination)
+        write(destination / 'index.json', with_calendar(index, config))
         write(destination / 'status.json', status)
         return status
     try:

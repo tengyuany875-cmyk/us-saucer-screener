@@ -19,7 +19,7 @@ def main():
         assert not (target/'cache').exists() and not (target/'output').exists()
         env={**os.environ,'PYTHONUTF8':'1','TEMP':str(target),'TMP':str(target)}
         for command in [[sys.executable,'-m','unittest','discover','-v'],[sys.executable,'synthetic_test.py'],
-                        ['node','--test','tests/v2_reviews.test.cjs'],['node','--check','pullback_v2/ui.js'],
+                        ['node','--test','tests/v2_reviews.test.cjs','tests/v2_freshness.test.cjs'],['node','--check','pullback_v2/ui.js'],
                         ['node','--check','weekly_chart.js']]:
             subprocess.run(command,cwd=target,env=env,check=True)
         print('SOURCE_ONLY_CI_CHECK_PASSED (no price caches or output fixtures copied)',flush=True)

@@ -41,7 +41,7 @@ jobs:
         run: |
           python -m unittest discover -v
           python synthetic_test.py
-          node --test tests/v2_reviews.test.cjs
+          node --test tests/v2_reviews.test.cjs tests/v2_freshness.test.cjs
           node --check pullback_v2/ui.js
       - name: Restore independent V2 acquisition cache
         id: cache

@@ -85,7 +85,8 @@ async function load(file){
     $('#market').textContent={up:'上昇基調',down:'下落基調',sideways:'横ばい・移行期'}[data.market.regime];$('#spy-price').textContent=`SPY ${money(data.market.close)} · SMA50 ${money(data.market.sma50)}`;
     $('#count').textContent=`${data.selected.length} 銘柄`;$('#all-count').textContent=data.selected.length;
     $('#pool-count').textContent=`全${data.candidates}候補`;$('#pool-count').hidden=data.candidates<=data.selected.length;
-    const stale=file===indexData.default&&indexData.update_status?.expected_market_date>data.market_date;
+    const expected=V2Freshness.expectedDate(indexData.market_sessions,indexData.update_status);
+    const stale=file===indexData.default&&expected>data.market_date;
     $('#notice').textContent=!data.healthy?'データ不足のため参考表示です。':stale?`最新データの更新待ちです。${data.market_date} 時点の候補を表示しています。`:'';
     $('#data-note').textContent=`更新：${new Date(data.generated_at_utc).toLocaleString('ja-JP')}`;
     const unknown=data.display_selection?.unknown_count||0;
