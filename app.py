@@ -15,6 +15,7 @@ from market_caps import add_market_caps, fetch_snapshot, format_market_cap, form
 from screener import analyse_ticker, sort_results
 from universe import fetch_us_equity_universe
 from site_navigation import add_navigation
+from weekly_charts import add_charts, prepare_chart
 
 
 def extract_ticker_frame(downloaded: pd.DataFrame, ticker: str, batch_size: int) -> pd.DataFrame:
@@ -44,7 +45,8 @@ def download_batch(tickers: list[str]) -> pd.DataFrame:
     )
 
 
-def render_html(results: pd.DataFrame, output_path: Path, total_count: int) -> None:
+def render_html(results: pd.DataFrame, output_path: Path, total_count: int,
+                charts: dict[str, dict] | None = None) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     current_market_date = "—"
@@ -406,7 +408,10 @@ a:focus-visible, summary:focus-visible, select:focus-visible {{ outline: 3px sol
 <div class="note">候補抽出用です。決算、業績、希薄化、ニュースを確認してから投資判断してください。40週線はおおむね200取引日線に相当します。</div>
 <p class="generated">ページ生成日時: {generated}</p>
 </main></body></html>'''
-    output_path.write_text(add_navigation(page), encoding="utf-8")
+    page = add_navigation(page)
+    if charts is not None:
+        page = add_charts(page, charts)
+    output_path.write_text(page, encoding="utf-8")
 
 
 def run_scan(mode: str, refresh_universe: bool) -> pd.DataFrame:
@@ -418,7 +423,7 @@ def run_scan(mode: str, refresh_universe: bool) -> pd.DataFrame:
     tickers = universe["Ticker"].tolist()
     name_map = universe.set_index("Ticker")["Name"].to_dict()
     exchange_map = universe.set_index("Ticker")["Exchange"].to_dict()
-    results, failures = [], []
+    results, failures, charts = [], [], {}
     total_batches = (len(tickers) + CONFIG.batch_size - 1) // CONFIG.batch_size
 
     for batch_no, start in enumerate(range(0, len(tickers), CONFIG.batch_size), start=1):
@@ -434,7 +439,8 @@ def run_scan(mode: str, refresh_universe: bool) -> pd.DataFrame:
 
         for ticker in batch:
             try:
-                result = analyse_ticker(ticker, extract_ticker_frame(downloaded, ticker, len(batch)))
+                frame = extract_ticker_frame(downloaded, ticker, len(batch))
+                result = analyse_ticker(ticker, frame)
             except Exception as exc:
                 print(f"  {ticker}: 判定エラー {exc}")
                 failures.append(ticker)
@@ -443,6 +449,12 @@ def run_scan(mode: str, refresh_universe: bool) -> pd.DataFrame:
                 result["Name"] = name_map.get(ticker, "")
                 result["Exchange"] = exchange_map.get(ticker, "")
                 results.append(result)
+                try:
+                    chart = prepare_chart(frame, result["LastDate"], result["Price"])
+                    if chart:
+                        charts[ticker] = chart
+                except Exception as exc:
+                    print(f"  {ticker}: チャートを表示できません: {exc}")
         time.sleep(CONFIG.request_pause_seconds)
 
     print(f"\n条件通過総数: {len(results)}")
@@ -455,7 +467,7 @@ def run_scan(mode: str, refresh_universe: bool) -> pd.DataFrame:
     final = all_results.head(CONFIG.top_n)
     Path("output").mkdir(exist_ok=True)
     all_results.to_csv("output/results.csv", index=False)
-    render_html(all_results, Path("output/results.html"), len(results))
+    render_html(all_results, Path("output/results.html"), len(results), charts=charts)
     if failures:
         pd.Series(sorted(set(failures)), name="Ticker").to_csv("output/failures.csv", index=False)
     print(f"\n候補数: {len(final)}")

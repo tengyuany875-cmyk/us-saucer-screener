@@ -1,0 +1,20 @@
+.weekly-chart { margin: 0 0 14px; }
+.weekly-chart-frame { aspect-ratio: 2; width: 100%; }
+.weekly-chart svg { display: block; width: 100%; height: auto; }
+.weekly-chart-caption { display: flex; align-items: center; gap: 10px; font-size: 11px; color: var(--muted); }
+.weekly-ma10::before, .weekly-ma40::before { content: ""; display: inline-block; width: 12px; margin-right: 4px; border-top: 2px solid #31866a; vertical-align: middle; }
+.weekly-ma40::before { border-color: #bd8d38; }
+.weekly-chart button, #weekly-chart-dialog button { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; cursor: pointer; min-height: 44px; padding: 7px 12px; touch-action: manipulation; }
+.weekly-chart button { margin-left: auto; }
+.weekly-chart button:focus-visible, #weekly-chart-dialog button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.weekly-chart-unavailable { margin: 0 0 14px; font-size: 12px; color: var(--muted); }
+.weekly-chart-grid { stroke: var(--line); opacity: .6; }
+.weekly-chart-axis { fill: var(--muted); font-family: system-ui, sans-serif; }
+#weekly-chart-dialog { box-sizing: border-box; width: min(1160px, calc(100vw - 24px)); max-width: none; max-height: calc(100dvh - 24px); padding: 20px; border: 1px solid var(--line); border-radius: 14px; color: var(--ink); background: var(--surface); }
+#weekly-chart-dialog::backdrop { background: rgb(10 24 18 / 60%); }
+.weekly-dialog-heading { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+.weekly-dialog-heading h2 { font-size: 20px; }
+#weekly-large-chart { overflow-x: auto; overscroll-behavior-x: contain; }
+#weekly-large-chart svg { display: block; width: 100%; min-width: 880px; }
+.weekly-dialog-note { margin: 12px 0 0; color: var(--muted); font-size: 11px; }
+@media (max-width: 700px) { #weekly-chart-dialog { padding: 14px; } }

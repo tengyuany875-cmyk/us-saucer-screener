@@ -3,7 +3,7 @@ name: Screener Tests
 on:
   push:
     branches: [main]
-    paths: ['*.py', 'pullback_config.json', 'pullback_v2_config.json', 'pullback_v2/**', 'tests/**', 'requirements*.txt', '.github/workflows/**']
+    paths: ['*.py', 'weekly_chart.js', 'weekly_chart.css', 'pullback_config.json', 'pullback_v2_config.json', 'pullback_v2/**', 'tests/**', 'requirements*.txt', '.github/workflows/**']
   pull_request:
     branches: [main]
   workflow_dispatch:
@@ -27,5 +27,6 @@ jobs:
           node-version: "22"
       - run: node --test tests/v2_reviews.test.cjs
       - run: node --check pullback_v2/ui.js
+      - run: node --check weekly_chart.js
       - run: python -m unittest discover -v
       - run: python synthetic_test.py

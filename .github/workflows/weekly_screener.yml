@@ -31,7 +31,7 @@ jobs:
 
       - name: Run weekly regression tests
         run: |
-          python -m unittest -v test_market_caps test_weekly_regression
+          python -m unittest -v test_market_caps test_weekly_regression test_weekly_charts
           python synthetic_test.py
 
       - name: Run full screener
