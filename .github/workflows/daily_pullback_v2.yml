@@ -11,8 +11,6 @@ on:
     # After both standard/daylight closes; second run retries incomplete data.
     - cron: "45 23 * * MON-FRI"
     - cron: "45 1 * * TUE-SAT"
-    # Temporary recovery check after re-enabling: 2026-12-04 05:45 JST.
-    - cron: "45 20 3 12 *"
 
 permissions:
   contents: write
