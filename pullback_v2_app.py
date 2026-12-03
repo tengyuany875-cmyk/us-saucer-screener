@@ -132,6 +132,15 @@ def serve(port,review_db=None):
                 return self.json(200,database.list(parse_qs(parsed.query).get('snapshot',[None])[0]))
             if parsed.path=='/api/reviews/export': return self.json(200,{'kind':'subjective_reviews_only','reviews':database.list()})
             if parsed.path.startswith('/api/'): return self.json(404,{'error':'Unknown API'})
+            if parsed.path=='/index.html':
+                # The standalone local V2 server also serves the weekly link.
+                body=(ROOT/'docs/index.html').read_bytes()
+                self.send_response(200); self.send_header('Content-Type','text/html; charset=utf-8')
+                self.send_header('Content-Length',str(len(body))); self.end_headers(); self.wfile.write(body)
+                return
+            if parsed.path in {'/daily-v2','/daily-v2/'}:
+                self.send_response(302); self.send_header('Location','/'); self.end_headers()
+                return
             return super().do_GET()
         def do_POST(self):
             if not self.allowed(): return self.json(403,{'error':'Local origin required'})

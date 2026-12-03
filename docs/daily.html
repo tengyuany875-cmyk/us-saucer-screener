@@ -137,7 +137,14 @@ a:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px soli
 .overflow-section > summary { min-height: 44px; padding: 8px 2px; font-size: 13px; }
 .history-note { font-size: 12px; color: var(--muted); }
 @media (max-width:350px) { .category-nav a { font-size: 12px; } .candidate .company-name { max-width: 160px; } }
-</style></head><body><main><nav class="category-nav" aria-label="スクリーナーのカテゴリー"><a href="index.html">週足ソーサーボトム</a><a href="daily.html" aria-current="page">日足押し目</a></nav><header class="page-heading"><p class="eyebrow">米国株スクリーナー</p><h1>日足押し目候補</h1><p class="market-date">データ基準日 <time>2026-12-01</time>（米国）</p>
+/* categories:style:start */
+.category-nav { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px;
+  margin-bottom:22px; border:1px solid var(--line); border-radius:12px; background:var(--surface,var(--paper,#fff)); }
+.category-nav a { display:flex; align-items:center; justify-content:center; min-height:46px;
+  padding:6px 4px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; text-align:center; }
+.category-nav a[aria-current="page"] { color:var(--accent,var(--green,#166e56)); background:var(--accent-soft,var(--light,#eaf4ee)); }
+@media(max-width:350px) { .category-nav a { font-size:12px; } }
+/* categories:style:end */</style></head><body><main><!-- categories:start --><nav class="category-nav" aria-label="スクリーナーのカテゴリー"><a href="index.html">週足ソーサーボトム</a><a href="daily-v2/">日足押し目（Ver.2）</a></nav><!-- categories:end --><header class="page-heading"><p class="eyebrow">米国株スクリーナー</p><h1>日足押し目候補</h1><p class="market-date">データ基準日 <time>2026-12-01</time>（米国）</p>
 <div class="update-status"><span class="total-count">主候補 <strong>0</strong>件</span><span>監視 5件</span></div>
 <p class="market-context">SPYは50日線以下 · 取得成功率 97.87%</p></header>
 <details class="data-details"><summary><span>更新情報・市場環境</span><span class="chevron" aria-hidden="true"></span></summary><div class="detail-body">

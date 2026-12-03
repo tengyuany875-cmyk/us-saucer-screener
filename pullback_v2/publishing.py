@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import json
 from pathlib import Path
 import shutil
+from site_navigation import add_navigation
 
 from pullback_data import Sessions
 from pullback_v2.core import ROOT, config_hash
@@ -16,7 +17,11 @@ def copy_assets(destination):
     destination = Path(destination)
     destination.mkdir(parents=True, exist_ok=True)
     for source, target in ASSETS.items():
-        shutil.copyfile(ROOT / 'pullback_v2' / source, destination / target)
+        if source=='ui.html':
+            html=(ROOT/'pullback_v2'/source).read_text(encoding='utf-8')
+            (destination/target).write_text(add_navigation(html,active='daily',prefix='../'),encoding='utf-8')
+        else:
+            shutil.copyfile(ROOT / 'pullback_v2' / source, destination / target)
 
 
 def publish_snapshot(snapshot, destination, status, keep=40):

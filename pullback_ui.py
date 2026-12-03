@@ -133,7 +133,7 @@ def section(key: str, title: str, description: str, rows: list[dict], config: di
 
 def page(title: str, css: str, contents: str, *, local=True) -> str:
     label = '<p class="local-label">ローカル試作</p>' if local else ''
-    return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | 米国株スクリーナー</title><style>{css}\n{EXTRA_CSS}</style></head><body><main>{label}{nav('daily')}{contents}</main></body></html>'''
+    return f'''<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(title)} | 米国株スクリーナー</title><style>{css}\n{EXTRA_CSS}</style></head><body><main>{label}{nav('legacy')}{contents}</main></body></html>'''
 
 
 def render_daily(summary: dict, records: list[dict], config: dict, css: str, caps: dict | None, recent: dict | None = None, history_counts: dict | None = None, *, local=True) -> str:

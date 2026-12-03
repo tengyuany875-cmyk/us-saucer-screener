@@ -103,7 +103,14 @@ a:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px soli
   padding:6px 4px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; }
 .category-nav a[aria-current="page"] { color:var(--accent); background:var(--accent-soft); }
 @media(max-width:350px) { .category-nav a { font-size:12px; } }
-</style></head><body><main><!-- categories:start --><nav class="category-nav" aria-label="スクリーナーのカテゴリー"><a href="index.html" aria-current="page">週足ソーサーボトム</a><a href="daily.html">日足押し目</a></nav><!-- categories:end -->
+/* categories:style:start */
+.category-nav { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px;
+  margin-bottom:22px; border:1px solid var(--line); border-radius:12px; background:var(--surface,var(--paper,#fff)); }
+.category-nav a { display:flex; align-items:center; justify-content:center; min-height:46px;
+  padding:6px 4px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; text-align:center; }
+.category-nav a[aria-current="page"] { color:var(--accent,var(--green,#166e56)); background:var(--accent-soft,var(--light,#eaf4ee)); }
+@media(max-width:350px) { .category-nav a { font-size:12px; } }
+/* categories:style:end */</style></head><body><main><!-- categories:start --><nav class="category-nav" aria-label="スクリーナーのカテゴリー"><a href="index.html" aria-current="page">週足ソーサーボトム</a><a href="daily-v2/">日足押し目（Ver.2）</a></nav><!-- categories:end -->
 <header class="page-heading"><p class="eyebrow">米国株スクリーナー</p>
 <h1>週足ソーサーボトム候補</h1>
 <p class="market-date">データ基準日 <time>2026-11-23</time></p>
