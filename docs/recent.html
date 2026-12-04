@@ -100,13 +100,20 @@ a:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px soli
   padding:6px 4px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; }
 .category-nav a[aria-current="page"] { color:var(--accent); background:var(--accent-soft); }
 @media(max-width:350px) { .category-nav a { font-size:12px; } }
-
-
-.category-nav { display:grid; grid-template-columns:1.25fr 1fr; gap:4px; padding:4px;
-  margin-bottom:22px; border:1px solid var(--line); border-radius:12px; background:var(--surface); }
+/* categories:style:start */
+.category-nav { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px;
+  margin-bottom:22px; border:1px solid var(--line); border-radius:12px; background:var(--surface,var(--paper,#fff)); }
 .category-nav a { display:flex; align-items:center; justify-content:center; min-height:46px;
-  padding:6px 4px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; }
-.category-nav a[aria-current="page"] { color:var(--accent); background:var(--accent-soft); }
+  padding:6px 4px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; text-align:center; }
+.category-nav a[aria-current="page"] { color:var(--accent,var(--green,#166e56)); background:var(--accent-soft,var(--light,#eaf4ee)); }
+@media(max-width:350px) { .category-nav a { font-size:12px; } }
+/* categories:style:end */
+
+.category-nav { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px;
+  margin-bottom:22px; border:1px solid var(--line); border-radius:12px; background:var(--surface,var(--paper,#fff)); }
+.category-nav a { display:flex; align-items:center; justify-content:center; min-height:46px;
+  padding:6px 4px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; text-align:center; }
+.category-nav a[aria-current="page"] { color:var(--accent,var(--green,#166e56)); background:var(--accent-soft,var(--light,#eaf4ee)); }
 @media(max-width:350px) { .category-nav a { font-size:12px; } }
 
 .local-label { margin: 0 2px 8px; font-size: 11px; color: var(--muted); }
@@ -137,18 +144,11 @@ a:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px soli
 .overflow-section > summary { min-height: 44px; padding: 8px 2px; font-size: 13px; }
 .history-note { font-size: 12px; color: var(--muted); }
 @media (max-width:350px) { .category-nav a { font-size: 12px; } .candidate .company-name { max-width: 160px; } }
-/* categories:style:start */
-.category-nav { display:grid; grid-template-columns:1fr 1fr; gap:4px; padding:4px;
-  margin-bottom:22px; border:1px solid var(--line); border-radius:12px; background:var(--surface,var(--paper,#fff)); }
-.category-nav a { display:flex; align-items:center; justify-content:center; min-height:46px;
-  padding:6px 4px; border-radius:8px; color:var(--muted); text-decoration:none; font-size:13px; font-weight:600; text-align:center; }
-.category-nav a[aria-current="page"] { color:var(--accent,var(--green,#166e56)); background:var(--accent-soft,var(--light,#eaf4ee)); }
-@media(max-width:350px) { .category-nav a { font-size:12px; } }
-/* categories:style:end */</style></head><body><main><!-- categories:start --><nav class="category-nav" aria-label="スクリーナーのカテゴリー"><a href="index.html">週足ソーサーボトム</a><a href="daily-v2/">日足押し目（Ver.2）</a></nav><!-- categories:end --><header class="page-heading"><p class="eyebrow">過去日の試験判定</p><h1>反発確認済みの検出例</h1></header><p class="local-note">過去日の価格条件を確認した試験です。決算予定は未再現のため、主候補には含めません。</p><p class="archive-date">対象：2026-11-18 〜 2026-11-25 / 6営業日。時価総額は現在取得した参考値です。</p><details class="overflow-section"><summary>過去日試験の前提</summary><p class="history-note">現在の銘柄一覧・取得時点の調整済み株価を使う事後の価格条件確認です。過去の決算予定は再現していないため全件を決算不明として扱い、主候補へ選出しません。検出時点の反発確率や売買成績を検証するバックテストではありません。</p></details><details class="overflow-section"><summary>形成中から反発確認済みへの移行を見る</summary><p class="history-note">SPNT：2026-11-18 形成中 62.70 / 75点 → 2026-11-19 反発確認済み 77.09 / 100点</p><div class="candidate-list"><article class="candidate" aria-labelledby="ticker-transition-0" data-ticker="SPNT" data-stage="forming" data-bucket="review">
+</style></head><body><main><nav class="category-nav" aria-label="スクリーナーのカテゴリー"><a href="index.html">週足ソーサーボトム</a><a href="daily-v2/">日足押し目（Ver.2）</a></nav><header class="page-heading"><p class="eyebrow">過去日の試験判定</p><h1>反発確認済みの検出例</h1></header><p class="local-note">過去日の価格条件を確認した試験です。決算予定は未再現のため、主候補には含めません。</p><p class="archive-date">対象：2026-11-18 〜 2026-11-25 / 6営業日。時価総額は現在取得した参考値です。</p><details class="overflow-section"><summary>過去日試験の前提</summary><p class="history-note">現在の銘柄一覧・取得時点の調整済み株価を使う事後の価格条件確認です。過去の決算予定は再現していないため全件を決算不明として扱い、主候補へ選出しません。検出時点の反発確率や売買成績を検証するバックテストではありません。</p></details><details class="overflow-section"><summary>形成中から反発確認済みへの移行を見る</summary><p class="history-note">SPNT：2026-11-18 形成中 62.70 / 75点 → 2026-11-19 反発確認済み 77.09 / 100点</p><div class="candidate-list"><article class="candidate" aria-labelledby="ticker-transition-0" data-ticker="SPNT" data-stage="forming" data-bucket="review">
 <div class="candidate-heading"><div><h2 id="ticker-transition-0">SPNT</h2><span class="exchange">NYSE</span></div>
 <div class="score"><span class="score-label">点数</span><strong>62.70</strong><span class="score-unit"> / 75</span></div></div>
 <div class="candidate-overview"><span class="stage forming">押し目形成中</span><div class="price"><span>株価</span><strong>$25.92</strong></div></div>
-<p class="review-badge">過去日の価格条件のみ・決算未再現</p><p class="market-cap-line" title="Nasdaq掲載の米国上場普通株（ETF・優先株等を除外）の銘柄単位の参考順位。比較対象: 5266銘柄。Nasdaq取得: 2026-12-03 02:52 JST。米国企業以外の米国上場株も含みます。株価基準日と異なる場合があります。"><span>時価総額：30億ドル</span><span aria-hidden="true">｜</span><span>米国株内：参考1,718位</span></p>
+<p class="review-badge">過去日の価格条件のみ・決算未再現</p><p class="market-cap-line" title="Nasdaq掲載の米国上場普通株（ETF・優先株等を除外）の銘柄単位の参考順位。比較対象: 5265銘柄。Nasdaq取得: 2026-12-04 20:18 JST。米国企業以外の米国上場株も含みます。株価基準日と異なる場合があります。"><span>時価総額：30億ドル</span><span aria-hidden="true">｜</span><span>米国株内：参考1,709位</span></p>
 <div class="candidate-actions"><a class="chart-link" href="https://www.tradingview.com/chart/?symbol=NYSE%3ASPNT&amp;interval=D" target="_blank" rel="noopener noreferrer" aria-label="SPNTの日足をTradingViewで開く（新しいタブ）">チャートを見る <span aria-hidden="true">↗</span></a>
 <details class="candidate-details"><summary aria-label="SPNTの詳細"><span>詳細</span><span class="chevron" aria-hidden="true"></span></summary>
 <div class="detail-body"><p class="company-name">SiriusPoint Ltd. Common Shares</p>
@@ -164,7 +164,7 @@ a:focus-visible, summary:focus-visible, select:focus-visible { outline: 3px soli
 <div class="candidate-heading"><div><h2 id="ticker-2026-11-19-0">SPNT</h2><span class="exchange">NYSE</span></div>
 <div class="score"><span class="score-label">点数</span><strong>77.09</strong><span class="score-unit"> / 100</span></div></div>
 <div class="candidate-overview"><span class="stage confirmed">反発確認済み</span><div class="price"><span>株価</span><strong>$26.27</strong></div></div>
-<p class="review-badge">過去日の価格条件のみ・決算未再現</p><p class="market-cap-line" title="Nasdaq掲載の米国上場普通株（ETF・優先株等を除外）の銘柄単位の参考順位。比較対象: 5266銘柄。Nasdaq取得: 2026-12-03 02:52 JST。米国企業以外の米国上場株も含みます。株価基準日と異なる場合があります。"><span>時価総額：30億ドル</span><span aria-hidden="true">｜</span><span>米国株内：参考1,718位</span></p>
+<p class="review-badge">過去日の価格条件のみ・決算未再現</p><p class="market-cap-line" title="Nasdaq掲載の米国上場普通株（ETF・優先株等を除外）の銘柄単位の参考順位。比較対象: 5265銘柄。Nasdaq取得: 2026-12-04 20:18 JST。米国企業以外の米国上場株も含みます。株価基準日と異なる場合があります。"><span>時価総額：30億ドル</span><span aria-hidden="true">｜</span><span>米国株内：参考1,709位</span></p>
 <div class="candidate-actions"><a class="chart-link" href="https://www.tradingview.com/chart/?symbol=NYSE%3ASPNT&amp;interval=D" target="_blank" rel="noopener noreferrer" aria-label="SPNTの日足をTradingViewで開く（新しいタブ）">チャートを見る <span aria-hidden="true">↗</span></a>
 <details class="candidate-details"><summary aria-label="SPNTの詳細"><span>詳細</span><span class="chevron" aria-hidden="true"></span></summary>
 <div class="detail-body"><p class="company-name">SiriusPoint Ltd. Common Shares</p>
