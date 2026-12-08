@@ -125,7 +125,7 @@ class WeeklyChartTests(unittest.TestCase):
                      patch('app.fetch_snapshot', return_value={}), \
                      patch('app.add_market_caps', side_effect=lambda result, snapshot: result), \
                      patch('app.time.sleep'):
-                    result = run_scan('full', False)
+                    result = run_scan('full', False, now=self.frame.index[-1].tz_localize('UTC') + pd.Timedelta(days=2))
                 download.assert_called_once_with(['TEST'])
                 self.assertEqual(result.iloc[0]['Score'], 88.3)
                 saved = pd.read_csv('output/results.csv')

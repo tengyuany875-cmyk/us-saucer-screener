@@ -16,6 +16,7 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 45
 
     steps:
       - name: Checkout repository
@@ -31,7 +32,7 @@ jobs:
 
       - name: Run weekly regression tests
         run: |
-          python -m unittest -v test_market_caps test_weekly_regression test_weekly_charts
+          python -m unittest -v test_market_caps test_weekly_regression test_weekly_charts test_weekly_data
           python synthetic_test.py
 
       - name: Run full screener
@@ -41,13 +42,13 @@ jobs:
         run: python history_update.py
 
       - name: Update GitHub Pages
-        run: python publish_site.py weekly --source output/results.html
+        run: python publish_site.py weekly --source output/results.html --require-quality
 
       - name: Save updated data
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/index.html history/candidates.csv history/weekly_tracking.csv
+          git add docs/index.html docs/weekly-status.json history/candidates.csv history/weekly_tracking.csv
           if ! git diff --cached --quiet; then
             git commit -m "Weekly screener update"
             git pull --rebase origin main
@@ -58,3 +59,14 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
+
+      - name: Retain acquisition diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: weekly-acquisition-diagnostics
+          path: |
+            output/weekly_status.json
+            output/weekly_data_status.csv
+            output/failures.csv
+          retention-days: 14

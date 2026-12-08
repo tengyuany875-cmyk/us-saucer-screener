@@ -36,11 +36,23 @@ def save(path, text):
     temporary.replace(path)
 
 
-def weekly(root, source=None):
+def weekly(root, source=None, require_quality=False, now=None):
     root = Path(root)
     source = Path(source) if source else root/'docs/index.html'
+    report = None
+    if require_quality:
+        import pandas as pd
+        from weekly_data import validate_report
+        report = read_json(source.parent/'weekly_status.json')
+        expected = validate_report(report, now)
+        rows = pd.read_csv(source.parent/'results.csv')
+        if (len(rows) != report['candidate_count'] or rows.Ticker.duplicated().any()
+                or not pd.to_datetime(rows.LastDate).between(expected['week_start'], expected['week_end']).all()):
+            raise ValueError('Weekly candidates disagree with acquisition report')
     result = add_navigation(source.read_text(encoding='utf-8'))
     save(root/'docs/index.html',result)
+    if report is not None:
+        save(root/'docs/weekly-status.json',json.dumps(report,ensure_ascii=False,indent=2,allow_nan=False))
     return result
 
 
@@ -162,9 +174,10 @@ if __name__ == '__main__':
     parser.add_argument('--root',type=Path,default=Path(__file__).resolve().parent)
     parser.add_argument('--source',type=Path)
     parser.add_argument('--refresh-caps',action='store_true')
+    parser.add_argument('--require-quality',action='store_true')
     args = parser.parse_args()
     if args.mode == 'weekly':
-        weekly(args.root,args.source)
+        weekly(args.root,args.source,require_quality=args.require_quality)
     elif args.mode == 'daily':
         daily(args.root,refresh_caps=args.refresh_caps)
     else:

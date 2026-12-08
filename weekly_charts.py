@@ -79,7 +79,7 @@ def add_charts(source: str, charts: dict[str, dict]) -> str:
         key = html.escape(ticker, quote=True)
         chart = charts.get(ticker)
         # The card itself is authoritative, including on an existing snapshot.
-        date = re.search(r'<dt>基準日</dt><dd>([^<]+)</dd>', card)
+        date = re.search(r'<dt>(?:基準日|週足開始日)</dt><dd>([^<]+)</dd>', card)
         price = re.search(r'class="price".*?<strong>\$([\d,.]+)</strong>', card, re.S)
         bars = chart.get("bars", []) if chart else []
         aligned = (bars and date and price and chart.get("as_of") == date[1]

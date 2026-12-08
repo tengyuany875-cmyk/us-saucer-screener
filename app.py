@@ -6,6 +6,7 @@ from pathlib import Path
 import html
 import time
 from urllib.parse import quote
+from zoneinfo import ZoneInfo
 
 import pandas as pd
 import yfinance as yf
@@ -16,6 +17,7 @@ from screener import analyse_ticker, sort_results
 from universe import fetch_us_equity_universe
 from site_navigation import add_navigation
 from weekly_charts import add_charts, prepare_chart
+from weekly_data import completed_week, prepare_weekly, quality_report, save_report, RESULT_COLUMNS
 
 
 def extract_ticker_frame(downloaded: pd.DataFrame, ticker: str, batch_size: int) -> pd.DataFrame:
@@ -46,7 +48,7 @@ def download_batch(tickers: list[str]) -> pd.DataFrame:
 
 
 def render_html(results: pd.DataFrame, output_path: Path, total_count: int,
-                charts: dict[str, dict] | None = None) -> None:
+                charts: dict[str, dict] | None = None, scan_status: dict | None = None) -> None:
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     current_market_date = "—"
@@ -97,7 +99,7 @@ def render_html(results: pd.DataFrame, output_path: Path, total_count: int,
             "DrawdownToBottomPct": "底までの下落%", "RecoveryPct": "回復率%",
             "BottomWeeks": "底値圏週数", "VolumeRatio4wVs12w": "出来高比",
             "DistanceSMA40Pct": "40週線乖離%", "DistanceSMA200wPct": "200週線乖離%",
-            "Distance52wHighPct": "52週高値乖離%", "LastDate": "基準日"
+            "Distance52wHighPct": "52週高値乖離%", "LastDate": "週足開始日"
         }
         cards = []
         for row_index, (_, row) in enumerate(results.iterrows()):
@@ -299,7 +301,9 @@ applyControls();
 </script>
 """
 
-    generated = datetime.now().strftime("%Y-%m-%d %H:%M")
+    generated = datetime.now(ZoneInfo('Asia/Tokyo')).strftime("%Y-%m-%d %H:%M JST")
+    display_date = (f"対象週 {scan_status['week_start']} 〜 {scan_status['week_end']}" if scan_status
+                    else f"データ基準日 {current_market_date}（週足開始日）")
     page = f'''<!doctype html><html lang="ja"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>米国株ソーサーボトム候補</title>
@@ -401,7 +405,7 @@ a:focus-visible, summary:focus-visible, select:focus-visible {{ outline: 3px sol
 </style></head><body><main>
 <header class="page-heading"><p class="eyebrow">米国株スクリーナー</p>
 <h1>週足ソーサーボトム候補</h1>
-<p class="market-date">データ基準日 <time>{current_market_date}</time></p>
+<p class="market-date"><time>{display_date}</time></p>
 <div class="update-status"><span class="total-count">候補 <strong>{total_count}</strong>件</span>
 <span>前回比 {delta_text}</span></div></header>
 {body}
@@ -414,7 +418,8 @@ a:focus-visible, summary:focus-visible, select:focus-visible {{ outline: 3px sol
     output_path.write_text(page, encoding="utf-8")
 
 
-def run_scan(mode: str, refresh_universe: bool) -> pd.DataFrame:
+def run_scan(mode: str, refresh_universe: bool, now=None) -> pd.DataFrame:
+    week = completed_week(now)
     universe = fetch_us_equity_universe(refresh=refresh_universe)
     limit = {"quick": 250, "medium": 1000, "full": None}[mode]
     if limit:
@@ -423,7 +428,7 @@ def run_scan(mode: str, refresh_universe: bool) -> pd.DataFrame:
     tickers = universe["Ticker"].tolist()
     name_map = universe.set_index("Ticker")["Name"].to_dict()
     exchange_map = universe.set_index("Ticker")["Exchange"].to_dict()
-    results, failures, charts = [], [], {}
+    results, failures, charts, statuses = [], [], {}, []
     total_batches = (len(tickers) + CONFIG.batch_size - 1) // CONFIG.batch_size
 
     for batch_no, start in enumerate(range(0, len(tickers), CONFIG.batch_size), start=1):
@@ -434,17 +439,23 @@ def run_scan(mode: str, refresh_universe: bool) -> pd.DataFrame:
         except Exception as exc:
             print(f"  取得失敗: {exc}")
             failures.extend(batch)
+            statuses.extend({'Ticker': ticker, 'DataStatus': 'fetch_failed'} for ticker in batch)
             time.sleep(CONFIG.request_pause_seconds * 2)
             continue
 
         for ticker in batch:
             try:
                 frame = extract_ticker_frame(downloaded, ticker, len(batch))
-                result = analyse_ticker(ticker, frame)
+                frame, status = prepare_weekly(frame, week, CONFIG.minimum_history_weeks)
+                result = analyse_ticker(ticker, frame) if status == 'ok' else None
             except Exception as exc:
                 print(f"  {ticker}: 判定エラー {exc}")
                 failures.append(ticker)
+                statuses.append({'Ticker': ticker, 'DataStatus': 'analysis_error'})
                 continue
+            statuses.append({'Ticker': ticker, 'DataStatus': status})
+            if status not in {'ok', 'insufficient_history'}:
+                failures.append(ticker)
             if result:
                 result["Name"] = name_map.get(ticker, "")
                 result["Exchange"] = exchange_map.get(ticker, "")
@@ -458,7 +469,17 @@ def run_scan(mode: str, refresh_universe: bool) -> pd.DataFrame:
         time.sleep(CONFIG.request_pause_seconds)
 
     print(f"\n条件通過総数: {len(results)}")
+    Path('output').mkdir(exist_ok=True)
+    report = quality_report(statuses, week, mode, len(results), now)
+    save_report('output/weekly_status.json', report)
+    pd.DataFrame(statuses, columns=['Ticker', 'DataStatus']).to_csv('output/weekly_data_status.csv', index=False)
+    pd.Series(sorted(set(failures)), name='Ticker', dtype=str).to_csv('output/failures.csv', index=False)
+    print(f"取得成功率: {report['price_success_rate']:.2%} / 対象週: {week['week_start']} 〜 {week['week_end']}")
+    if not report['quality_passed']:
+        raise RuntimeError('Weekly acquisition quality failed; previous results are preserved')
     all_results = sort_results(results)
+    if all_results.empty:
+        all_results = pd.DataFrame(columns=RESULT_COLUMNS)
     if not all_results.empty:
         try:
             all_results = add_market_caps(all_results, fetch_snapshot())
@@ -467,9 +488,7 @@ def run_scan(mode: str, refresh_universe: bool) -> pd.DataFrame:
     final = all_results.head(CONFIG.top_n)
     Path("output").mkdir(exist_ok=True)
     all_results.to_csv("output/results.csv", index=False)
-    render_html(all_results, Path("output/results.html"), len(results), charts=charts)
-    if failures:
-        pd.Series(sorted(set(failures)), name="Ticker").to_csv("output/failures.csv", index=False)
+    render_html(all_results, Path("output/results.html"), len(results), charts=charts, scan_status=report)
     print(f"\n候補数: {len(final)}")
     print("出力: output/results.csv / output/results.html")
     return final

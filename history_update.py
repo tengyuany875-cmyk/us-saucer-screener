@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime, timezone
 from pathlib import Path
+import json
 import time
 
 import pandas as pd
@@ -58,7 +59,7 @@ def update_candidate_history(results: pd.DataFrame) -> tuple[int, int]:
 
 def fetch_latest_weekly_prices(tickers: list[str], market_date: str) -> dict:
     prices = {}
-    cutoff = pd.Timestamp(market_date).date()
+    cutoff = pd.Timestamp(market_date).to_period('W-SUN').end_time.date()
 
     for start in range(0, len(tickers), TRACK_BATCH_SIZE):
         batch = tickers[start:start + TRACK_BATCH_SIZE]
@@ -95,16 +96,16 @@ def fetch_latest_weekly_prices(tickers: list[str], market_date: str) -> dict:
 
     return prices
 
-def update_weekly_tracking(results: pd.DataFrame) -> tuple[int, int]:
+def update_weekly_tracking(results: pd.DataFrame, empty_market_date: str | None = None) -> tuple[int, int]:
     tracking = pd.read_csv(TRACKING_PATH)
 
     market_dates = results["LastDate"].dropna().astype(str).unique()
-    if len(market_dates) != 1:
+    if len(market_dates) != 1 and not (results.empty and empty_market_date):
         raise ValueError(
             f"results.csv の LastDate が1種類ではありません: {market_dates.tolist()}"
         )
 
-    market_date = market_dates[0]
+    market_date = market_dates[0] if len(market_dates) else empty_market_date
 
     already = tracking["MarketDate"].astype(str).eq(market_date)
     if already.any():
@@ -165,9 +166,17 @@ def main() -> None:
         raise FileNotFoundError(f"{TRACKING_PATH} がありません")
 
     results = pd.read_csv(RESULTS_PATH)
+    empty_market_date = None
+    if results.empty:
+        from weekly_data import validate_report
+        report = json.loads(Path('output/weekly_status.json').read_text(encoding='utf-8'))
+        validate_report(report)
+        if report['candidate_count'] != 0:
+            raise ValueError('Empty results disagree with the weekly quality report')
+        empty_market_date = report['week_start']
 
     candidate_total, candidate_added = update_candidate_history(results)
-    tracking_total, tracking_added = update_weekly_tracking(results)
+    tracking_total, tracking_added = update_weekly_tracking(results, empty_market_date)
 
     print("OK: 履歴更新完了")
     print(f"候補履歴: {candidate_total}件 (+{candidate_added})")
