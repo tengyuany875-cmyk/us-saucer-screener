@@ -118,7 +118,7 @@ const refreshController=V2Freshness.createUpdater({
   load:async file=>{$('#snapshot').value=file;await load(file,true);},
   notify:state=>{if(state==='deferred')$('#notice').textContent='新しい候補があります。メモの保存・チャートの確認後に表示を更新します。';else updateNotice();}
 });
-async function refreshLatest(){if(snapshot)await refreshController();}
+async function refreshLatest(){if(snapshot){updateNotice();await refreshController();}}
 window.addEventListener('focus',refreshLatest);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshLatest();});
 $('#chart-dialog').addEventListener('close',refreshLatest);

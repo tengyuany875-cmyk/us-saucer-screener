@@ -44,6 +44,12 @@ GitHub Actionsの実行時刻は遅れることがあります。休場等で新
 
 週足の直近正常結果の取得報告は `docs/weekly-status.json` に保存します。失敗も含む各実行の詳細は、Actionsの `weekly-acquisition-diagnostics`（14日保持）に `weekly_status.json`・`weekly_data_status.csv`・`failures.csv` として残します。GitHub側で起動自体が遅れた場合、この処理から起動時刻を保証することはできません。
 
+2026年12月8日の点検では、週足は12月6日の定期実行、日足Ver.2は12月3日・4日・7日分の定期実行と公開が成功していることを確認しました。週足を[修正版で再実行](https://github.com/tengyuany875-cmyk/us-saucer-screener/actions/runs/48044048150)した結果、11月30日〜12月4日の5,369銘柄中5,187銘柄を取得確認（96.61%）、判定可能4,679、履歴不足508、候補48件でした。同じ対象週の追跡は重複せず、公開まで成功しました。取得元の複数銘柄バッチが作る全項目空の位置合わせ行は除去しますが、実際の週欠損・不正な価格/出来高・古い週は正常取得と数えません。
+
+日足は[12月7日分の定期実行](https://github.com/tengyuany875-cmyk/us-saucer-screener/actions/runs/48021358557)で取得成功率98.31%、全57候補から大型20・中型20・小型3を公開しました。[同じ確定日の再実行](https://github.com/tengyuany875-cmyk/us-saucer-screener/actions/runs/48037271486)では追加取得を省略し、候補のスナップショットIDを維持しました。表示中のタブは復帰時と5分ごとにも最新一覧を確認し、過去日や未保存メモを保護します。詳細は [V2_OPERATIONS.md](V2_OPERATIONS.md) を参照してください。
+
+時刻面では、直近の週足は日曜14:39頃、日足Ver.2は12月8日17:37頃に起動しており、9:00・8:45/10:45という設定から数時間遅れていました。取得前の定期起動の遅延で、GitHub内部の詳細理由は未特定です。指定時刻の厳密な保証には、GitHubのcron以外の起動基盤が必要になる場合があります。今回、別の外部サービスは追加していません。検出・採点・時価総額の区分を保った回帰テストはPython141件・JavaScript16件と週足の人工データ検出が成功しています。
+
 日足Ver.2は `Daily Pullback V2` ワークフローから手動でも起動でき、`force` で同じ基準日を再取得できます。設定は `pullback_v2_config.json`、表示区分は `pullback_v2_view.json` で管理します。比較用Ver.1のワークフローは `Daily Pullback`、設定は `pullback_config.json` です。Ver.1の詳細は [DAILY_PULLBACK_SPEC.md](DAILY_PULLBACK_SPEC.md)、価格条件の検証方法は [BACKTEST_SPEC.md](BACKTEST_SPEC.md) を参照してください。
 
 日足の公開用スナップショットは `data/pullback/latest.json`、通常の追跡と決算予定の観測履歴は `history/pullback/` に保存します。株価キャッシュ・ローカル実行ディレクトリ・バックテストの大量データはGitへ含めません。
