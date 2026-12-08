@@ -3,7 +3,8 @@ name: Weekly Screener
 on:
   workflow_dispatch:
   schedule:
-    - cron: "0 0 * * 0"
+    # Sunday 09:17 JST; avoid the documented start-of-hour load peak.
+    - cron: "17 0 * * 0"
 
 permissions:
   contents: write
@@ -19,6 +20,15 @@ jobs:
     timeout-minutes: 45
 
     steps:
+      - name: Record trigger timing
+        env:
+          TRIGGER_EVENT: ${{ github.event_name }}
+          TRIGGER_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          printf 'event=%s\nschedule_utc=%s\n' "$TRIGGER_EVENT" "${TRIGGER_SCHEDULE:-manual}"
+          date -u '+started_at_utc=%Y-%m-%dT%H:%M:%SZ'
+          TZ=Asia/Tokyo date '+started_at_jst=%Y-%m-%dT%H:%M:%S%z'
+
       - name: Checkout repository
         uses: actions/checkout@v4
 

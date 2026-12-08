@@ -8,8 +8,10 @@ on:
         type: boolean
         default: false
   schedule:
-    # After both standard/daylight closes; second run retries incomplete data.
+    # Tue-Sat 08:45 JST, with 09:17 and 10:45 retries if not current.
+    # The extra off-hour trigger is a fallback; GitHub may still delay schedules.
     - cron: "45 23 * * MON-FRI"
+    - cron: "17 0 * * TUE-SAT"
     - cron: "45 1 * * TUE-SAT"
 
 permissions:
@@ -25,6 +27,14 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 75
     steps:
+      - name: Record trigger timing
+        env:
+          TRIGGER_EVENT: ${{ github.event_name }}
+          TRIGGER_SCHEDULE: ${{ github.event.schedule }}
+        run: |
+          printf 'event=%s\nschedule_utc=%s\n' "$TRIGGER_EVENT" "${TRIGGER_SCHEDULE:-manual}"
+          date -u '+started_at_utc=%Y-%m-%dT%H:%M:%SZ'
+          TZ=Asia/Tokyo date '+started_at_jst=%Y-%m-%dT%H:%M:%S%z'
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
