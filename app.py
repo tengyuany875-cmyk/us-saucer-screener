@@ -34,10 +34,11 @@ def extract_ticker_frame(downloaded: pd.DataFrame, ticker: str, batch_size: int)
     return pd.DataFrame()
 
 
-def download_batch(tickers: list[str]) -> pd.DataFrame:
+def download_batch(tickers: list[str], end: str | None = None) -> pd.DataFrame:
     return yf.download(
         tickers=tickers,
         period=CONFIG.history_period,
+        end=end,
         interval=CONFIG.interval,
         auto_adjust=True,
         group_by="ticker",
@@ -58,7 +59,7 @@ def render_html(results: pd.DataFrame, output_path: Path, total_count: int,
     if not results.empty and "LastDate" in results.columns:
         market_dates = sorted(results["LastDate"].dropna().astype(str).unique())
         if market_dates:
-            current_market_date = market_dates[-1]
+            current_market_date = pd.Timestamp(market_dates[-1]).to_period('W-SUN').start_time.date().isoformat()
 
     history_path = Path("history/weekly_tracking.csv")
     if current_market_date != "—" and history_path.exists():
@@ -435,7 +436,8 @@ def run_scan(mode: str, refresh_universe: bool, now=None) -> pd.DataFrame:
         batch = tickers[start:start + CONFIG.batch_size]
         print(f"[{batch_no}/{total_batches}] {batch[0]} ～ {batch[-1]} を取得中")
         try:
-            downloaded = download_batch(batch)
+            end = (pd.Timestamp(week['week_start']) + pd.Timedelta(days=7)).date().isoformat()
+            downloaded = download_batch(batch, end=end)
         except Exception as exc:
             print(f"  取得失敗: {exc}")
             failures.extend(batch)
@@ -475,6 +477,7 @@ def run_scan(mode: str, refresh_universe: bool, now=None) -> pd.DataFrame:
     pd.DataFrame(statuses, columns=['Ticker', 'DataStatus']).to_csv('output/weekly_data_status.csv', index=False)
     pd.Series(sorted(set(failures)), name='Ticker', dtype=str).to_csv('output/failures.csv', index=False)
     print(f"取得成功率: {report['price_success_rate']:.2%} / 対象週: {week['week_start']} 〜 {week['week_end']}")
+    print(f"取得状態: {report['status_counts']}")
     if not report['quality_passed']:
         raise RuntimeError('Weekly acquisition quality failed; previous results are preserved')
     all_results = sort_results(results)

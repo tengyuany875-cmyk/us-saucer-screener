@@ -14,6 +14,7 @@ from app import run_scan
 import history_update
 from publish_site import weekly
 from test_weekly_regression import weekly_fixture
+from screener import analyse_ticker
 from weekly_data import completed_week, prepare_weekly, quality_report, save_report, validate_report
 
 
@@ -78,6 +79,15 @@ class WeeklyDataTests(unittest.TestCase):
         self.assertFalse(quality_report(rows[:-6] + [{'DataStatus': 'fetch_failed'}] * 6, self.week, 'full', 0)['quality_passed'])
         self.assertFalse(quality_report([{'DataStatus': 'ok'}] * 99 + [{'DataStatus': 'analysis_error'}], self.week, 'full', 0)['quality_passed'])
 
+    def test_batch_alignment_empty_rows_are_removed_but_missing_weeks_are_rejected(self):
+        padding = pd.DataFrame(float('nan'), index=self.frame.index[-5:] - pd.Timedelta(days=2), columns=self.frame.columns)
+        padded = pd.concat([self.frame, padding]).sort_index()
+        data, status = prepare_weekly(padded, self.week, 80)
+        self.assertEqual(status, 'ok')
+        pd.testing.assert_frame_equal(data, self.frame, check_freq=False)
+        missing_week = self.frame.drop(self.frame.index[-10])
+        self.assertEqual(prepare_weekly(missing_week, self.week, 80)[1], 'invalid_data')
+
     def scan(self, frame):
         with patch('app.fetch_us_equity_universe', return_value=self.universe), \
              patch('app.download_batch', return_value=frame), patch('app.time.sleep'), \
@@ -133,6 +143,21 @@ class WeeklyDataTests(unittest.TestCase):
         with patch('history_update.yf.download', return_value=data), patch('history_update.time.sleep'):
             result = history_update.fetch_latest_weekly_prices(['TEST'], '2026-11-23')
         self.assertEqual(result['TEST']['DataDate'], '2026-11-24')
+
+    def test_different_bar_labels_in_one_week_share_one_history_key(self):
+        row = {**analyse_ticker('TEST', self.frame), 'Exchange': 'NASDAQ'}
+        results = pd.DataFrame([{**row,'Ticker':'A','LastDate':'2026-11-30'},
+                                {**row,'Ticker':'B','LastDate':'2026-12-02'}])
+        with workspace() as root:
+            (root/'history').mkdir()
+            results.to_csv('history/candidates.csv', index=False)
+            pd.DataFrame(columns=['MarketDate','Ticker']).to_csv('history/weekly_tracking.csv', index=False)
+            with patch('history_update.fetch_latest_weekly_prices', return_value={}):
+                history_update.update_weekly_tracking(results)
+                history_update.update_weekly_tracking(results)
+            tracking = pd.read_csv('history/weekly_tracking.csv')
+            self.assertEqual(tracking.MarketDate.tolist(), ['2026-11-30']*2)
+            self.assertEqual(results.LastDate.tolist(), ['2026-11-30','2026-12-02'])
 
 
 if __name__ == '__main__': unittest.main()

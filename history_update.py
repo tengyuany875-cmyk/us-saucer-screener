@@ -100,12 +100,13 @@ def update_weekly_tracking(results: pd.DataFrame, empty_market_date: str | None 
     tracking = pd.read_csv(TRACKING_PATH)
 
     market_dates = results["LastDate"].dropna().astype(str).unique()
-    if len(market_dates) != 1 and not (results.empty and empty_market_date):
+    market_weeks = pd.to_datetime(market_dates).to_period('W-SUN').start_time.unique()
+    if len(market_weeks) != 1 and not (results.empty and empty_market_date):
         raise ValueError(
-            f"results.csv の LastDate が1種類ではありません: {market_dates.tolist()}"
+            f"results.csv の LastDate が同じ対象週ではありません: {market_dates.tolist()}"
         )
 
-    market_date = market_dates[0] if len(market_dates) else empty_market_date
+    market_date = market_weeks[0].date().isoformat() if len(market_weeks) else empty_market_date
 
     already = tracking["MarketDate"].astype(str).eq(market_date)
     if already.any():
