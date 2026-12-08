@@ -1,0 +1,19 @@
+{
+  "schema": 1,
+  "week_start": "2026-11-30",
+  "week_end": "2026-12-04",
+  "scope": "full",
+  "target_count": 5369,
+  "price_success_count": 5187,
+  "price_success_rate": 0.9661016949152542,
+  "minimum_success_rate": 0.95,
+  "candidate_count": 48,
+  "status_counts": {
+    "fetch_failed": 144,
+    "insufficient_history": 508,
+    "invalid_data": 38,
+    "ok": 4679
+  },
+  "quality_passed": true,
+  "checked_at_utc": "2026-12-08T10:57:13.860780+00:00"
+}
