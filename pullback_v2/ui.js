@@ -2,7 +2,7 @@
 const $=s=>document.querySelector(s);
 const labels={shallow:'浅い押し目',deep:'深い押し目',retest:'ブレイク後リテスト'};
 const stages={forming:'反発前・形成中',early_rebound:'初動反発あり'};
-let snapshot,indexData,reviewStore,reviews=[],currentFilter='all',currentCap='large',busy=new Set(),loadVersion=0;
+let snapshot,indexData,reviewStore,reviews=[],currentFilter='all',currentCap='large',busy=new Set(),loadVersion=0,loadedFile,followingLatest=true;
 function element(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
 function money(v){return v==null?'—':`$${Number(v).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;}
 function number(v,d=1){return v==null?'—':Number(v).toFixed(d);}
@@ -42,7 +42,7 @@ async function save(card,rating,note,button){
   const body={snapshot:id,ticker,rating,note,request_id:crypto.randomUUID()};
   try{if(!reviewStore)throw new Error('Storage unavailable');await reviewStore.save(body);reviews=await reviewStore.list();if(snapshot.snapshot_id===id){paintReview(card);updateProgress();}toast(`${ticker} の${rating?'評価':'メモ'}を保存しました`);}
   catch(error){toast('保存できませんでした。保存領域の設定・空き容量を確認してください。');}
-  finally{busy.delete(ticker);if(button)button.disabled=false;}
+  finally{busy.delete(ticker);if(button)button.disabled=false;void refreshLatest();}
 }
 function paintReview(card){const article=document.getElementById(`card-${card.Ticker}`);if(!article)return;const r=latest(card.Ticker);for(const button of article.querySelectorAll('.rating')){const active=r?.rating===button.dataset.rating;button.classList.toggle('chosen',active);button.setAttribute('aria-pressed',String(active));}article.querySelector('.review-state').textContent=r?`保存済み ${new Date(r.observed_at).toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'})}`:'';history(article.querySelector('.history'),card.Ticker);}
 
@@ -79,15 +79,25 @@ function render(){
   $('#cards').replaceChildren(...filtered.map(renderCard));$('#empty').hidden=filtered.length!==0;
   for(const c of filtered)paintReview(c);updateProgress();
 }
-async function load(file){
+function updateNotice(){
+  if(!snapshot)return;
+  const expected=V2Freshness.expectedDate(indexData.market_sessions,indexData.update_status);
+  $('#notice').textContent=!snapshot.healthy?'データ不足のため参考表示です。':followingLatest&&expected>snapshot.market_date?`最新データの更新待ちです。${snapshot.market_date} 時点の候補を表示しています。`:'';
+}
+function setIndex(data){
+  const selected=$('#snapshot').value,old=$('#snapshot').selectedOptions[0]?.textContent;
+  indexData=data;$('#snapshot').replaceChildren();
+  for(const s of [...data.snapshots].reverse()){const option=element('option','',`${s.date} · ${s.mode==='live_trial'?'実データ':'過去データ'}`);option.value=s.file;$('#snapshot').append(option);}
+  if(selected&&!data.snapshots.some(s=>s.file===selected)){const option=element('option','',old);option.value=selected;$('#snapshot').append(option);}
+  $('#snapshot').value=selected||data.default;
+}
+async function load(file,keepFilter=false){
   const v=++loadVersion;
-  try{const data=await json(file);if(v!==loadVersion)return;snapshot=data;currentFilter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));
+  try{const data=await json(file);if(v!==loadVersion)return;snapshot=data;loadedFile=file;if(!keepFilter)currentFilter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter===currentFilter));
     $('#market').textContent={up:'上昇基調',down:'下落基調',sideways:'横ばい・移行期'}[data.market.regime];$('#spy-price').textContent=`SPY ${money(data.market.close)} · SMA50 ${money(data.market.sma50)}`;
     $('#count').textContent=`${data.selected.length} 銘柄`;$('#all-count').textContent=data.selected.length;
     $('#pool-count').textContent=`全${data.candidates}候補`;$('#pool-count').hidden=data.candidates<=data.selected.length;
-    const expected=V2Freshness.expectedDate(indexData.market_sessions,indexData.update_status);
-    const stale=file===indexData.default&&expected>data.market_date;
-    $('#notice').textContent=!data.healthy?'データ不足のため参考表示です。':stale?`最新データの更新待ちです。${data.market_date} 時点の候補を表示しています。`:'';
+    updateNotice();
     $('#data-note').textContent=`更新：${new Date(data.generated_at_utc).toLocaleString('ja-JP')}`;
     const unknown=data.display_selection?.unknown_count||0;
     $('#metadata-note').textContent=`時価総額・セクター：${data.metadata_date?new Date(data.metadata_date).toLocaleDateString('ja-JP'):'不明'} 時点`+(unknown?` · 時価総額不明 ${unknown}件は区分対象外`:'');
@@ -96,14 +106,25 @@ async function load(file){
 }
 document.querySelectorAll('[data-filter]').forEach(b=>b.onclick=()=>{currentFilter=b.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===b));render();});
 document.querySelectorAll('[data-cap]').forEach(b=>b.onclick=()=>{currentCap=b.dataset.cap;render();});
-$('#snapshot').onchange=e=>load(e.target.value);$('#close-chart').onclick=()=>$('#chart-dialog').close();
+$('#snapshot').onchange=e=>{followingLatest=e.target.value===indexData.default;load(e.target.value);};$('#close-chart').onclick=()=>{$('#chart-dialog').close();void refreshLatest();};
 $('#unrated').onclick=()=>{const cards=capCards(),card=cards.find(c=>!latest(c.Ticker)?.rating);if(!card){toast(cards.length?'この区分の候補をすべて確認しました':'この区分に候補はありません');return;}if(!document.getElementById(`card-${card.Ticker}`)){currentFilter='all';document.querySelectorAll('[data-filter]').forEach(b=>b.classList.toggle('active',b.dataset.filter==='all'));render();}const target=document.getElementById(`card-${card.Ticker}`);target.scrollIntoView({behavior:'smooth',block:'center'});target.querySelector('.rating').focus({preventScroll:true});};
 $('#export-reviews').onclick=async e=>{e.preventDefault();try{if(!reviewStore)throw new Error();const value=await reviewStore.export(),url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));const a=element('a');a.href=url;a.download='daily-v2-subjective-reviews.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(error){toast('評価履歴を書き出せませんでした。');}};
 $('#import-reviews').onchange=async e=>{try{const file=e.target.files[0];if(!file)return;if(file.size>10000000)throw new Error('ファイルが大きすぎます。');await reviewStore.import(JSON.parse(await file.text()));reviews=await reviewStore.list();render();toast('評価履歴を読み込みました。');}catch(error){toast(error.message||'読み込めませんでした。');}finally{e.target.value='';}};
 window.addEventListener('storage',async e=>{if(reviewStore?.mode==='browser'&&e.key?.startsWith(V2Reviews.prefix)){try{reviews=await reviewStore.list();if(snapshot)render();}catch(error){$('#review-error').textContent='評価履歴を読み込めません。書き出した履歴から復元してください。';}}});
+const refreshController=V2Freshness.createUpdater({
+  fetchIndex:async()=>{const[data,status]=await Promise.all([json('index.json'),json('status.json').catch(()=>null)]);return {...data,update_status:status};},
+  view:()=>({file:loadedFile,followLatest:followingLatest,busy:busy.size>0||$('#chart-dialog').open||[...document.querySelectorAll('textarea')].some(note=>note.value!==(latest(note.id.slice(5))?.note||''))}),
+  applyIndex:setIndex,
+  load:async file=>{$('#snapshot').value=file;await load(file,true);},
+  notify:state=>{if(state==='deferred')$('#notice').textContent='新しい候補があります。メモの保存・チャートの確認後に表示を更新します。';else updateNotice();}
+});
+async function refreshLatest(){if(snapshot)await refreshController();}
+window.addEventListener('focus',refreshLatest);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)void refreshLatest();});
+$('#chart-dialog').addEventListener('close',refreshLatest);
+setInterval(()=>{if(!document.hidden)void refreshLatest();},300000);
 (async()=>{
   try{reviewStore=await V2Reviews.create();reviews=await reviewStore.list();$('#storage-note').textContent=reviewStore.mode==='browser'?'評価はこのブラウザに保存 · 端末間の自動同期なし':'評価はこのPCに保存';$('#import-label').hidden=reviewStore.mode!=='browser';}
   catch(error){$('#review-error').textContent='評価を保存できない環境です。ブラウザの保存設定を確認してください。';}
-  const [data,status]=await Promise.all([json('index.json'),json('status.json').catch(()=>null)]);indexData=data;indexData.update_status=status;
-  for(const s of [...data.snapshots].reverse()){const option=element('option','',`${s.date} · ${s.mode==='live_trial'?'実データ':'過去データ'}`);option.value=s.file;$('#snapshot').append(option);}$('#snapshot').value=data.default;await load(data.default);
+  const [data,status]=await Promise.all([json('index.json'),json('status.json').catch(()=>null)]);setIndex({...data,update_status:status});await load(data.default);
 })().catch(()=>{$('#notice').textContent='データを読み込めませんでした。';});
