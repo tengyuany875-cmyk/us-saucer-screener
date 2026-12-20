@@ -1,20 +1,20 @@
 {
   "schema": 1,
-  "week_start": "2026-12-07",
-  "week_end": "2026-12-11",
+  "week_start": "2026-12-14",
+  "week_end": "2026-12-18",
   "scope": "full",
-  "target_count": 5359,
-  "price_success_count": 5284,
-  "price_success_rate": 0.9860048516514275,
+  "target_count": 5349,
+  "price_success_count": 5287,
+  "price_success_rate": 0.9884090484202654,
   "minimum_success_rate": 0.95,
-  "candidate_count": 42,
+  "candidate_count": 47,
   "status_counts": {
-    "fetch_failed": 21,
-    "insufficient_history": 616,
-    "invalid_data": 38,
+    "fetch_failed": 22,
+    "insufficient_history": 619,
+    "invalid_data": 32,
     "ok": 4668,
-    "stale": 16
+    "stale": 8
   },
   "quality_passed": true,
-  "checked_at_utc": "2026-12-13T13:42:22.203401+00:00"
+  "checked_at_utc": "2026-12-20T05:20:58.497653+00:00"
 }
