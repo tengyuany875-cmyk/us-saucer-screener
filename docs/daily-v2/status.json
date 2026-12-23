@@ -1,1 +1,1 @@
-{"expected_market_date": "2026-12-22", "checked_at_utc": "2026-12-23T03:40:38.195662+00:00", "status": "failed", "error": "RuntimeError: SPY data quality: invalid_data: Invalid, nonfinite, or halted OHLCV; no candidate snapshot saved"}
+{"expected_market_date": "2026-12-22", "checked_at_utc": "2026-12-23T06:03:49.141956+00:00", "status": "failed", "error": "RuntimeError: SPY data quality: invalid_data: Invalid, nonfinite, or halted OHLCV; no candidate snapshot saved"}
