@@ -1,1 +1,1 @@
-{"expected_market_date": "2026-12-23", "checked_at_utc": "2026-12-24T06:08:56.541598+00:00", "status": "failed", "price_present_rate": 0.4636882503444204, "quality_rate": 0.4573902775044283, "seconds": 349.174379747, "error": "ValueError: Latest full-universe scan did not pass acquisition quality checks"}
+{"expected_market_date": "2026-12-23", "checked_at_utc": "2026-12-24T07:55:24.810638+00:00", "status": "updated", "price_present_rate": 0.977563471757528, "quality_rate": 0.9277701239913403, "seconds": 444.95820114}
