@@ -93,114 +93,390 @@
     }
   },
   "summary": {
-    "as_of": "2026-12-30",
-    "finished_at_utc": "2026-12-31T03:02:23.943881+00:00",
+    "as_of": "2026-12-31",
+    "finished_at_utc": "2027-01-01T03:08:43.612543+00:00",
     "market_regime": "SPYは50日線以下",
-    "price_success_rate": 0.9765193370165746,
-    "price_success_count": 4949,
+    "price_success_rate": 0.9771112865035517,
+    "price_success_count": 4952,
     "target_count": 5068,
-    "analysable_count": 4703,
-    "elapsed_seconds": 386.288,
+    "analysable_count": 4697,
+    "elapsed_seconds": 482.528,
     "scope": "full_universe",
     "quality_passed": true,
     "selected_main": 0,
-    "selected_watch": 4,
+    "selected_watch": 16,
     "review_count": 0,
     "earnings_excluded_count": 0,
     "update_policy": "米国市場終了後、日本時間の火〜土曜7:30頃に自動更新。休場日は更新せず、取得品質が未達の日は前回の正常結果を維持します。"
   },
   "records": [
     {
-      "Ticker": "ADPT",
-      "Name": "Adaptive Biotechnologies Corporation - Common Stock",
+      "Ticker": "ADMA",
+      "Name": "ADMA Biologics Inc - Common Stock",
       "Exchange": "NASDAQ",
-      "MarketDate": "2026-12-30",
+      "MarketDate": "2026-12-31",
       "Stage": "forming",
       "Bucket": "watch",
       "Selected": true,
-      "Score": 63.18,
-      "Price": 31.479999542236328,
-      "DrawdownPct": 8.700176472303555,
-      "RewardRisk": 1.9304063758047936,
-      "ScoreBreakdown": "{\"liquidity\": 3.38, \"pullback\": 15.91, \"rebound\": 0.0, \"relative_strength\": 14.24, \"reward_risk\": 9.65, \"trend\": 20.0}",
-      "Reasons": "終値>50日線>200日線、50日線上昇率 4.54% / SPY比63営業日リターン +13.49% / 8営業日の調整、深さ 1.81 ATR / 8.70% / 調整中RSI安値 55.0、高値までの余地/想定リスク 1.93 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
-      "PullbackDays": 8,
-      "SetupPeakDate": "2026-12-17",
-      "ReferenceStop": 30.371424986914388,
-      "DepthATR": 1.8079282252651545,
+      "Score": 64.25,
+      "Price": 13.140000343322754,
+      "DrawdownPct": 5.579871197623643,
+      "RewardRisk": 1.9522129476677448,
+      "ScoreBreakdown": "{\"liquidity\": 2.91, \"pullback\": 16.58, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 9.76, \"trend\": 20.0}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 4.38% / SPY比63営業日リターン +39.30% / 4営業日の調整、深さ 1.58 ATR / 5.58% / 調整中RSI安値 52.1、高値までの余地/想定リスク 1.95 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 4,
+      "SetupPeakDate": "2026-12-24",
+      "ReferenceStop": 12.848024155220333,
+      "DepthATR": 1.5777181471689454,
       "EarningsStatus": "outside_holding",
-      "EarningsNextDate": "2027-02-04T16:00:00-05:00",
-      "EarningsFetchedAtUTC": "2026-12-31T02:56:04.955052+00:00",
-      "SetupID": "9ba79d1047cdc8994f618df5"
+      "EarningsNextDate": "2027-02-24T16:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:00:50.920860+00:00",
+      "SetupID": "8c1f9b1287b3f030c31939b1"
+    },
+    {
+      "Ticker": "ALC",
+      "Name": "Alcon Inc. Ordinary Shares",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 66.13,
+      "Price": 76.63999938964844,
+      "DrawdownPct": 3.6098778774994567,
+      "RewardRisk": 2.698698096273064,
+      "ScoreBreakdown": "{\"liquidity\": 4.65, \"pullback\": 16.18, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 13.49, \"trend\": 16.81}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 3.47% / SPY比63営業日リターン +26.17% / 4営業日の調整、深さ 1.80 ATR / 3.61% / 調整中RSI安値 53.5、高値までの余地/想定リスク 2.70 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 4,
+      "SetupPeakDate": "2026-12-24",
+      "ReferenceStop": 75.78403200234273,
+      "DepthATR": 1.80398790927424,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-02-23T05:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:00:59.637953+00:00",
+      "SetupID": "0974d198889bb1c10c871783"
     },
     {
       "Ticker": "ARQT",
       "Name": "Arcutis Biotherapeutics, Inc. - Common stock",
       "Exchange": "NASDAQ",
-      "MarketDate": "2026-12-30",
+      "MarketDate": "2026-12-31",
       "Stage": "forming",
       "Bucket": "watch",
       "Selected": true,
-      "Score": 71.62,
-      "Price": 32.25,
-      "DrawdownPct": 8.853123742460244,
-      "RewardRisk": 3.1099469830407127,
-      "ScoreBreakdown": "{\"liquidity\": 3.2, \"pullback\": 18.42, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 15.0, \"trend\": 20.0}",
-      "Reasons": "終値>50日線>200日線、50日線上昇率 4.42% / SPY比63営業日リターン +27.13% / 5営業日の調整、深さ 2.23 ATR / 8.85% / 調整中RSI安値 54.1、高値までの余地/想定リスク 3.11 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
-      "PullbackDays": 5,
+      "Score": 71.15,
+      "Price": 32.209999084472656,
+      "DrawdownPct": 8.910607358122103,
+      "RewardRisk": 3.238230014856,
+      "ScoreBreakdown": "{\"liquidity\": 3.19, \"pullback\": 17.96, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 15.0, \"trend\": 20.0}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 3.77% / SPY比63営業日リターン +34.07% / 6営業日の調整、深さ 2.24 ATR / 8.91% / 調整中RSI安値 53.9、高値までの余地/想定リスク 3.24 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 6,
       "SetupPeakDate": "2026-12-22",
-      "ReferenceStop": 31.43326552530362,
-      "DepthATR": 2.2259691526414143,
+      "ReferenceStop": 31.413266974888582,
+      "DepthATR": 2.2404224415559137,
       "EarningsStatus": "outside_holding",
       "EarningsNextDate": "2027-02-24T16:00:00-05:00",
-      "EarningsFetchedAtUTC": "2026-12-31T02:56:26.304881+00:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:01:18.022188+00:00",
       "SetupID": "ba73c96a25d3605098060a0a"
+    },
+    {
+      "Ticker": "CR",
+      "Name": "Crane Company Common Stock",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 65.55,
+      "Price": 224.7899932861328,
+      "DrawdownPct": 5.0608066146637265,
+      "RewardRisk": 2.6935766721598227,
+      "ScoreBreakdown": "{\"liquidity\": 3.9, \"pullback\": 17.48, \"rebound\": 0.0, \"relative_strength\": 14.91, \"reward_risk\": 13.47, \"trend\": 15.79}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 2.34% / SPY比63営業日リターン +14.82% / 4営業日の調整、深さ 1.90 ATR / 5.06% / 調整中RSI安値 53.3、高値までの余地/想定リスク 2.69 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 4,
+      "SetupPeakDate": "2026-12-24",
+      "ReferenceStop": 221.24080424087828,
+      "DepthATR": 1.8988134359696305,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-01-25T16:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:02:28.095969+00:00",
+      "SetupID": "9fdcf141a4081becc49d4970"
+    },
+    {
+      "Ticker": "CVNA",
+      "Name": "Carvana Co. Class A Common Stock",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 65.81,
+      "Price": 77.38999938964844,
+      "DrawdownPct": 7.868452137071502,
+      "RewardRisk": 2.0029710174251627,
+      "ScoreBreakdown": "{\"liquidity\": 5.0, \"pullback\": 19.37, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 10.01, \"trend\": 16.43}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 5.57% / SPY比63営業日リターン +29.23% / 5営業日の調整、深さ 2.15 ATR / 7.87% / 調整中RSI安値 53.3、高値までの余地/想定リスク 2.00 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 5,
+      "SetupPeakDate": "2026-12-23",
+      "ReferenceStop": 75.03849303059617,
+      "DepthATR": 2.147940412351089,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-02-17T16:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:02:36.971250+00:00",
+      "SetupID": "8f4f9ffd118b29cc6d53a293"
+    },
+    {
+      "Ticker": "EXPO",
+      "Name": "Exponent, Inc. - Common Stock",
+      "Exchange": "NASDAQ",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 69.07,
+      "Price": 91.72000122070312,
+      "DrawdownPct": 4.461005720324341,
+      "RewardRisk": 3.1260972809789713,
+      "ScoreBreakdown": "{\"liquidity\": 3.19, \"pullback\": 15.88, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 15.0, \"trend\": 20.0}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 5.41% / SPY比63営業日リターン +38.59% / 4営業日の調整、深さ 1.95 ATR / 4.46% / 調整中RSI安値 50.7、高値までの余地/想定リスク 3.13 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 4,
+      "SetupPeakDate": "2026-12-24",
+      "ReferenceStop": 90.58440142860339,
+      "DepthATR": 1.9513529345078995,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-02-04T16:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:03:14.772115+00:00",
+      "SetupID": "2355f5e76611080762f76bef"
+    },
+    {
+      "Ticker": "HDB",
+      "Name": "HDFC Bank Limited Common Stock",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 60.44,
+      "Price": 27.700000762939453,
+      "DrawdownPct": 6.198350852829138,
+      "RewardRisk": 2.309727052765119,
+      "ScoreBreakdown": "{\"liquidity\": 4.91, \"pullback\": 11.86, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 11.55, \"trend\": 17.12}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 4.23% / SPY比63営業日リターン +27.05% / 8営業日の調整、深さ 3.00 ATR / 6.20% / 調整中RSI安値 43.9、高値までの余地/想定リスク 2.31 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 8,
+      "SetupPeakDate": "2026-12-18",
+      "ReferenceStop": 27.119845566253467,
+      "DepthATR": 2.996151730912991,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-01-16T05:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:03:59.054007+00:00",
+      "SetupID": "2cc12d3718d3e9ca6f820891"
+    },
+    {
+      "Ticker": "JOYY",
+      "Name": "JOYY Inc. - American Depositary Shares",
+      "Exchange": "NASDAQ",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 62.06,
+      "Price": 82.44000244140625,
+      "DrawdownPct": 5.110483398809517,
+      "RewardRisk": 3.306658242153464,
+      "ScoreBreakdown": "{\"liquidity\": 2.87, \"pullback\": 15.8, \"rebound\": 0.0, \"relative_strength\": 12.57, \"reward_risk\": 15.0, \"trend\": 15.82}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 0.52% / SPY比63営業日リターン +10.14% / 4営業日の調整、深さ 1.97 ATR / 5.11% / 調整中RSI安値 54.0、高値までの余地/想定リスク 3.31 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 4,
+      "SetupPeakDate": "2026-12-24",
+      "ReferenceStop": 81.31398215974156,
+      "DepthATR": 1.9745144982239275,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-03-09T16:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:04:33.632766+00:00",
+      "SetupID": "0929921eace7a2b691157bda"
+    },
+    {
+      "Ticker": "LOAR",
+      "Name": "Loar Holdings Inc. Common Stock",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 64.57,
+      "Price": 75.80000305175781,
+      "DrawdownPct": 9.005434156305569,
+      "RewardRisk": 3.389122652618782,
+      "ScoreBreakdown": "{\"liquidity\": 3.8, \"pullback\": 13.69, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 15.0, \"trend\": 17.08}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 5.05% / SPY比63営業日リターン +28.86% / 4営業日の調整、深さ 2.85 ATR / 9.01% / 調整中RSI安値 51.2、高値までの余地/想定リスク 3.39 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 4,
+      "SetupPeakDate": "2026-12-24",
+      "ReferenceStop": 74.00160440525295,
+      "DepthATR": 2.845335814096024,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-02-25T08:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:04:56.328041+00:00",
+      "SetupID": "101069ce4898c737fffbb88f"
+    },
+    {
+      "Ticker": "OLLI",
+      "Name": "Ollie's Bargain Outlet Holdings, Inc. - Common Stock",
+      "Exchange": "NASDAQ",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 63.0,
+      "Price": 97.98999786376953,
+      "DrawdownPct": 7.044911234520734,
+      "RewardRisk": 2.187867355728859,
+      "ScoreBreakdown": "{\"liquidity\": 4.76, \"pullback\": 15.15, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 10.94, \"trend\": 17.15}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 1.89% / SPY比63営業日リターン +17.34% / 3営業日の調整、深さ 1.81 ATR / 7.04% / 調整中RSI安値 52.8、高値までの余地/想定リスク 2.19 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 3,
+      "SetupPeakDate": "2026-12-28",
+      "ReferenceStop": 95.44870797550021,
+      "DepthATR": 1.809525687152694,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-03-11T08:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:05:56.305731+00:00",
+      "SetupID": "cd46511b8fe88f286c30b1c7"
     },
     {
       "Ticker": "PAY",
       "Name": "Paymentus Holdings, Inc. Class A Common Stock",
       "Exchange": "NYSE",
-      "MarketDate": "2026-12-30",
+      "MarketDate": "2026-12-31",
       "Stage": "forming",
       "Bucket": "watch",
       "Selected": true,
-      "Score": 61.85,
-      "Price": 34.540000915527344,
-      "DrawdownPct": 7.1809601370139475,
-      "RewardRisk": 2.292560153108135,
-      "ScoreBreakdown": "{\"liquidity\": 2.67, \"pullback\": 15.24, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 11.46, \"trend\": 17.48}",
-      "Reasons": "終値>50日線>200日線、50日線上昇率 2.25% / SPY比63営業日リターン +17.45% / 3営業日の調整、深さ 1.95 ATR / 7.18% / 調整中RSI安値 49.5、高値までの余地/想定リスク 2.29 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
-      "PullbackDays": 3,
+      "Score": 62.52,
+      "Price": 34.4900016784668,
+      "DrawdownPct": 7.536591560977657,
+      "RewardRisk": 2.1534368084027733,
+      "ScoreBreakdown": "{\"liquidity\": 2.67, \"pullback\": 16.8, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 10.77, \"trend\": 17.28}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 2.14% / SPY比63営業日リターン +17.84% / 4営業日の調整、深さ 2.05 ATR / 7.54% / 調整中RSI安値 49.1、高値までの余地/想定リスク 2.15 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 4,
       "SetupPeakDate": "2026-12-24",
-      "ReferenceStop": 33.66107113612042,
-      "DepthATR": 1.9521868968104703,
+      "ReferenceStop": 33.531070068005185,
+      "DepthATR": 2.0488674231898707,
       "EarningsStatus": "outside_holding",
       "EarningsNextDate": "2027-02-22T16:00:00-05:00",
-      "EarningsFetchedAtUTC": "2026-12-31T03:00:19.720618+00:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:06:08.355139+00:00",
       "SetupID": "d0b07abbb57ef23f56635fab"
     },
     {
-      "Ticker": "TME",
-      "Name": "Tencent Music Entertainment Group American Depositary Shares, each representing two Class A Ordinary Shares",
+      "Ticker": "RDN",
+      "Name": "Radian Group Inc. Common Stock",
       "Exchange": "NYSE",
-      "MarketDate": "2026-12-30",
+      "MarketDate": "2026-12-31",
       "Stage": "forming",
       "Bucket": "watch",
       "Selected": true,
-      "Score": 66.96,
-      "Price": 10.229999542236328,
-      "DrawdownPct": 6.218716676087032,
-      "RewardRisk": 3.131410838318705,
-      "ScoreBreakdown": "{\"liquidity\": 4.1, \"pullback\": 16.02, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 15.0, \"trend\": 16.84}",
-      "Reasons": "終値>50日線>200日線、50日線上昇率 4.33% / SPY比63営業日リターン +34.40% / 10営業日の調整、深さ 1.98 ATR / 6.22% / 調整中RSI安値 52.7、高値までの余地/想定リスク 3.13 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
-      "PullbackDays": 10,
-      "SetupPeakDate": "2026-12-15",
-      "ReferenceStop": 10.051166278723269,
-      "DepthATR": 1.978352986279729,
+      "Score": 63.11,
+      "Price": 36.63999938964844,
+      "DrawdownPct": 3.5250411674894733,
+      "RewardRisk": 2.9037833230344154,
+      "ScoreBreakdown": "{\"liquidity\": 3.33, \"pullback\": 16.54, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 14.52, \"trend\": 13.72}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 1.77% / SPY比63営業日リターン +24.40% / 3営業日の調整、深さ 1.96 ATR / 3.53% / 調整中RSI安値 50.7、高値までの余地/想定リスク 2.90 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 3,
+      "SetupPeakDate": "2026-12-28",
+      "ReferenceStop": 36.26462697672031,
+      "DepthATR": 1.9649158939015188,
       "EarningsStatus": "outside_holding",
-      "EarningsNextDate": "2027-03-16T08:00:00-04:00",
-      "EarningsFetchedAtUTC": "2026-12-31T03:01:35.603647+00:00",
-      "SetupID": "b91dff28b46996a39c8bbe46"
+      "EarningsNextDate": "2027-02-17T16:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:06:39.361476+00:00",
+      "SetupID": "a23f2af07ccd96c80dd1bef2"
+    },
+    {
+      "Ticker": "SNN",
+      "Name": "Smith & Nephew SNATS, Inc. Common Stock",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 64.26,
+      "Price": 31.530000686645508,
+      "DrawdownPct": 3.421697749669539,
+      "RewardRisk": 2.947031101032939,
+      "ScoreBreakdown": "{\"liquidity\": 3.12, \"pullback\": 16.32, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 14.74, \"trend\": 15.08}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 2.42% / SPY比63営業日リターン +26.35% / 3営業日の調整、深さ 2.04 ATR / 3.42% / 調整中RSI安値 51.7、高値までの余地/想定リスク 2.95 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 3,
+      "SetupPeakDate": "2026-12-28",
+      "ReferenceStop": 31.221216045810017,
+      "DepthATR": 2.040741191564687,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-03-01T08:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:07:14.323042+00:00",
+      "SetupID": "f169bf921fdfe4ab97b7feeb"
+    },
+    {
+      "Ticker": "SONO",
+      "Name": "Sonos, Inc. - Common Stock",
+      "Exchange": "NASDAQ",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 71.07,
+      "Price": 19.309999465942383,
+      "DrawdownPct": 9.380949111211867,
+      "RewardRisk": 3.6350154049907406,
+      "ScoreBreakdown": "{\"liquidity\": 3.16, \"pullback\": 18.39, \"rebound\": 0.0, \"relative_strength\": 14.76, \"reward_risk\": 15.0, \"trend\": 19.76}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 3.05% / SPY比63営業日リターン +14.52% / 6営業日の調整、深さ 2.13 ATR / 9.38% / 調整中RSI安値 51.6、高値までの余地/想定リスク 3.64 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 6,
+      "SetupPeakDate": "2026-12-22",
+      "ReferenceStop": 18.8450769427153,
+      "DepthATR": 2.130607212990425,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-02-02T16:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:07:18.443465+00:00",
+      "SetupID": "11ea3d4805ec8af1b51d2d6b"
+    },
+    {
+      "Ticker": "TDG",
+      "Name": "Transdigm Group Incorporated Common Stock",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 64.39,
+      "Price": 1263.3699951171875,
+      "DrawdownPct": 4.176522416953043,
+      "RewardRisk": 2.724650210697675,
+      "ScoreBreakdown": "{\"liquidity\": 5.0, \"pullback\": 15.98, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 13.62, \"trend\": 14.79}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 2.78% / SPY比63営業日リターン +21.20% / 3営業日の調整、深さ 2.00 ATR / 4.18% / 調整中RSI安値 53.7、高値までの余地/想定リスク 2.72 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 3,
+      "SetupPeakDate": "2026-12-28",
+      "ReferenceStop": 1247.2431310874333,
+      "DepthATR": 1.99750492163515,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-02-02T08:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:07:37.524235+00:00",
+      "SetupID": "d60e1bf53cf4a60c45a15aa6"
+    },
+    {
+      "Ticker": "VSTS",
+      "Name": "Vestis Corporation Common Stock",
+      "Exchange": "NYSE",
+      "MarketDate": "2026-12-31",
+      "Stage": "forming",
+      "Bucket": "watch",
+      "Selected": true,
+      "Score": 68.15,
+      "Price": 16.200000762939453,
+      "DrawdownPct": 8.404860283602611,
+      "RewardRisk": 2.641268037194665,
+      "ScoreBreakdown": "{\"liquidity\": 3.05, \"pullback\": 16.89, \"rebound\": 0.0, \"relative_strength\": 15.0, \"reward_risk\": 13.21, \"trend\": 20.0}",
+      "Reasons": "終値>50日線>200日線、50日線上昇率 3.40% / SPY比63営業日リターン +23.75% / 8営業日の調整、深さ 2.10 ATR / 8.40% / 調整中RSI安値 51.7、高値までの余地/想定リスク 2.64 / 20日EMA付近で押し目形成中。反発確認条件は未成立",
+      "PullbackDays": 8,
+      "SetupPeakDate": "2026-12-18",
+      "ReferenceStop": 15.761196948612879,
+      "DepthATR": 2.102264509259589,
+      "EarningsStatus": "outside_holding",
+      "EarningsNextDate": "2027-01-28T16:00:00-05:00",
+      "EarningsFetchedAtUTC": "2027-01-01T03:08:16.209567+00:00",
+      "SetupID": "899836c9861dabfec0042f38"
     }
   ],
   "recent": {
@@ -1632,197 +1908,245 @@
     ]
   },
   "caps": {
-    "fetched_at_utc": "2026-12-31T03:02:24.942084+00:00",
+    "fetched_at_utc": "2027-01-01T03:08:44.476556+00:00",
     "ranked_count": 5241,
     "entries": {
       "AAPL": {
-        "market_cap_usd": "4940651236360.00",
+        "market_cap_usd": "4902140954060.00",
         "rank": 1
       },
       "ABBV": {
-        "market_cap_usd": "516126285189.00",
+        "market_cap_usd": "513987469459.00",
         "rank": 27
       },
       "TMO": {
-        "market_cap_usd": "268546195968.00",
-        "rank": 50
+        "market_cap_usd": "266904810672.00",
+        "rank": 49
       },
       "GILD": {
-        "market_cap_usd": "204147332478.00",
-        "rank": 71
+        "market_cap_usd": "203217078518.00",
+        "rank": 72
       },
       "WELL": {
-        "market_cap_usd": "192000373344.00",
-        "rank": 76
+        "market_cap_usd": "188545070890.00",
+        "rank": 78
+      },
+      "HDB": {
+        "market_cap_usd": "142132100895.00",
+        "rank": 109
       },
       "ADP": {
-        "market_cap_usd": "126919104982.00",
+        "market_cap_usd": "125438757112.00",
         "rank": 128
       },
       "CME": {
-        "market_cap_usd": "116048509106.00",
-        "rank": 138
+        "market_cap_usd": "115898177930.00",
+        "rank": 139
       },
       "ICE": {
-        "market_cap_usd": "101125429651.00",
+        "market_cap_usd": "100438033805.00",
         "rank": 164
       },
+      "CVNA": {
+        "market_cap_usd": "85381376529.00",
+        "rank": 189
+      },
       "HLT": {
-        "market_cap_usd": "79527506564.00",
-        "rank": 210
+        "market_cap_usd": "77947725644.00",
+        "rank": 215
       },
       "CL": {
-        "market_cap_usd": "74881512325.00",
-        "rank": 222
+        "market_cap_usd": "74770223453.00",
+        "rank": 223
       },
       "COR": {
-        "market_cap_usd": "69631403438.00",
+        "market_cap_usd": "69267778064.00",
+        "rank": 241
+      },
+      "TDG": {
+        "market_cap_usd": "68967161107.00",
         "rank": 242
       },
       "NDAQ": {
-        "market_cap_usd": "64164793271.00",
-        "rank": 266
+        "market_cap_usd": "63593181637.00",
+        "rank": 265
       },
       "DEO": {
-        "market_cap_usd": "58578203739.00",
+        "market_cap_usd": "58176858213.00",
         "rank": 282
       },
       "ONC": {
-        "market_cap_usd": "52048826288.00",
-        "rank": 302
+        "market_cap_usd": "52299552531.00",
+        "rank": 301
       },
       "WAB": {
-        "market_cap_usd": "48254931567.00",
-        "rank": 321
+        "market_cap_usd": "47348798693.00",
+        "rank": 323
       },
       "WAT": {
-        "market_cap_usd": "47183984314.00",
-        "rank": 330
+        "market_cap_usd": "46907801683.00",
+        "rank": 329
       },
       "BIIB": {
-        "market_cap_usd": "44993519477.00",
+        "market_cap_usd": "44743703300.00",
         "rank": 345
       },
       "KR": {
-        "market_cap_usd": "39689361949.00",
-        "rank": 384
+        "market_cap_usd": "39695190905.00",
+        "rank": 380
+      },
+      "ALC": {
+        "market_cap_usd": "38297008000.00",
+        "rank": 391
       },
       "MTD": {
-        "market_cap_usd": "33275454141.00",
-        "rank": 429
+        "market_cap_usd": "33024636134.00",
+        "rank": 428
       },
       "DG": {
-        "market_cap_usd": "30993738354.00",
-        "rank": 446
+        "market_cap_usd": "30749142899.00",
+        "rank": 448
       },
       "VRSK": {
-        "market_cap_usd": "27491779163.00",
-        "rank": 487
+        "market_cap_usd": "27387867165.00",
+        "rank": 488
       },
       "CHD": {
-        "market_cap_usd": "25333320141.00",
-        "rank": 520
+        "market_cap_usd": "25326239180.00",
+        "rank": 516
       },
       "CDW": {
-        "market_cap_usd": "23665095734.00",
-        "rank": 535
+        "market_cap_usd": "23334351028.00",
+        "rank": 537
       },
       "BBY": {
-        "market_cap_usd": "19638153353.00",
-        "rank": 596
+        "market_cap_usd": "19498342889.00",
+        "rank": 593
       },
       "EVRG": {
-        "market_cap_usd": "19535916495.00",
-        "rank": 599
+        "market_cap_usd": "19362388968.00",
+        "rank": 595
       },
       "GIB": {
-        "market_cap_usd": "17858793746.00",
-        "rank": 628
+        "market_cap_usd": "17736784850.00",
+        "rank": 624
       },
       "RGA": {
-        "market_cap_usd": "16283943970.00",
+        "market_cap_usd": "16231904042.00",
         "rank": 664
       },
-      "TME": {
-        "market_cap_usd": "16101043035.00",
-        "rank": 675
-      },
       "SJM": {
-        "market_cap_usd": "13710093685.00",
-        "rank": 744
+        "market_cap_usd": "13740040063.00",
+        "rank": 740
+      },
+      "SNN": {
+        "market_cap_usd": "13201881023.00",
+        "rank": 758
       },
       "BAH": {
-        "market_cap_usd": "13192171425.00",
-        "rank": 763
+        "market_cap_usd": "13036801969.00",
+        "rank": 764
+      },
+      "CR": {
+        "market_cap_usd": "13000315587.00",
+        "rank": 765
       },
       "PCTY": {
-        "market_cap_usd": "9492138020.00",
-        "rank": 926
+        "market_cap_usd": "9512923345.00",
+        "rank": 924
       },
       "CBC": {
-        "market_cap_usd": "8086332777.00",
+        "market_cap_usd": "8012124276.00",
         "rank": 1003
       },
       "THG": {
-        "market_cap_usd": "7825789018.00",
-        "rank": 1021
+        "market_cap_usd": "7804133784.00",
+        "rank": 1023
+      },
+      "LOAR": {
+        "market_cap_usd": "7101737702.00",
+        "rank": 1075
       },
       "EXLS": {
-        "market_cap_usd": "6946082894.00",
+        "market_cap_usd": "6903108105.00",
         "rank": 1085
       },
-      "CON": {
-        "market_cap_usd": "5762901018.00",
-        "rank": 1204
+      "OLLI": {
+        "market_cap_usd": "5746168288.00",
+        "rank": 1202
       },
-      "ADPT": {
-        "market_cap_usd": "5095878327.00",
-        "rank": 1292
+      "CON": {
+        "market_cap_usd": "5707585214.00",
+        "rank": 1205
+      },
+      "RDN": {
+        "market_cap_usd": "4632668315.00",
+        "rank": 1373
       },
       "BMI": {
-        "market_cap_usd": "4538193030.00",
-        "rank": 1392
-      },
-      "CNK": {
-        "market_cap_usd": "4521085104.00",
+        "market_cap_usd": "4482493908.00",
         "rank": 1394
       },
+      "CNK": {
+        "market_cap_usd": "4452601402.00",
+        "rank": 1400
+      },
+      "EXPO": {
+        "market_cap_usd": "4361510989.00",
+        "rank": 1415
+      },
       "PAY": {
-        "market_cap_usd": "4355879052.00",
-        "rank": 1425
+        "market_cap_usd": "4349573495.00",
+        "rank": 1420
       },
       "MTN": {
-        "market_cap_usd": "4340243030.00",
-        "rank": 1429
+        "market_cap_usd": "4333456377.00",
+        "rank": 1424
       },
       "ARQT": {
-        "market_cap_usd": "4078174814.00",
-        "rank": 1460
+        "market_cap_usd": "4073116613.00",
+        "rank": 1456
+      },
+      "JOYY": {
+        "market_cap_usd": "4037499000.00",
+        "rank": 1462
       },
       "SPNT": {
-        "market_cap_usd": "3012689651.00",
-        "rank": 1665
+        "market_cap_usd": "2990833560.00",
+        "rank": 1666
+      },
+      "ADMA": {
+        "market_cap_usd": "2915166671.00",
+        "rank": 1688
       },
       "DRH": {
-        "market_cap_usd": "2897938702.00",
-        "rank": 1699
+        "market_cap_usd": "2840634829.00",
+        "rank": 1711
+      },
+      "SONO": {
+        "market_cap_usd": "2271637920.00",
+        "rank": 1859
       },
       "PRGO": {
-        "market_cap_usd": "2244426270.00",
-        "rank": 1873
+        "market_cap_usd": "2200009671.00",
+        "rank": 1886
+      },
+      "VSTS": {
+        "market_cap_usd": "2141115898.00",
+        "rank": 1902
       },
       "RLJ": {
-        "market_cap_usd": "1811282923.00",
-        "rank": 2007
+        "market_cap_usd": "1765581924.00",
+        "rank": 2023
       },
       "ESQ": {
-        "market_cap_usd": "1374843883.00",
-        "rank": 2200
+        "market_cap_usd": "1311101342.00",
+        "rank": 2230
       }
     }
   },
   "history_counts": {
-    "forming": 119,
+    "forming": 132,
     "confirmed": 3
   },
   "market_caps_error": ""
